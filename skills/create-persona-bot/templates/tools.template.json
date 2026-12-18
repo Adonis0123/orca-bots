@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "git",
+      "command": "git",
+      "check": "git --version",
+      "required": false,
+      "purpose": "Optional version-control CLI for repository-scoped workflows."
+    }
+  ]
+}

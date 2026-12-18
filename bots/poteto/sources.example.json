@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "bot": "poteto",
+  "displayName": "Lauren Tan (@poteto)",
+  "github": {
+    "user": "poteto",
+    "watchRepos": [
+      {
+        "repo": "cursor/plugins",
+        "branch": "main",
+        "path": "pstack"
+      }
+    ],
+    "ignoreForks": false,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump "
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Lauren Tan",
+      "poteto",
+      "pstack"
+    ],
+    "mustMatchAny": [
+      "lauren tan",
+      "poteto",
+      "pstack",
+      "grok bot",
+      "grok build",
+      "react compiler"
+    ],
+    "mustMatchDomains": [
+      "no.lol",
+      "github.com/poteto",
+      "x.com/poteto",
+      "twitter.com/poteto",
+      "tibo.dog"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "no.lol",
+      "url": "https://no.lol/rss.xml"
+    }
+  ],
+  "x": {
+    "handle": "poteto"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize",
+      "leverage",
+      "north star",
+      "flywheel"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 32768
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "Engineering practice, Agent harness, deterministic verification, toolchain progress, and transferable product patterns only",
+      "include": [
+        "Agent harness design, deterministic guardrails, and verification practice",
+        "Shifts in engineering roles or empirical engineering throughput and quality metrics",
+        "Reusable high-value prompt, prototyping, and codebase gardening techniques",
+        "Substantive progress on pstack, Oxc, React Compiler, or agent-first programming languages",
+        "Transferable product architecture patterns such as Code Mode"
+      ],
+      "exclude": [
+        "Memes, bait posts, casual chatter, or social banter",
+        "Livestream announcements or pure entertainment co-streams",
+        "Routine chores without substantive engineering insight"
+      ]
+    }
+  }
+}

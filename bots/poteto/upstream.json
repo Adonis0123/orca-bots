@@ -1,0 +1,87 @@
+[
+  {
+    "id": "pstack",
+    "repo": "cursor/plugins",
+    "branch": "main",
+    "sha": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+    "version": "0.15.51",
+    "license": "MIT",
+    "fetchMode": "sparse-checkout",
+    "subpath": "pstack",
+    "installMapping": {
+      "mode": "pstack-layout",
+      "skillsSubdir": "skills",
+      "topLevelSkills": [
+        "architect",
+        "bro",
+        "correct",
+        "create-formal-verification-skill",
+        "create-verification-skill",
+        "how",
+        "in-your-own-words",
+        "interrogate",
+        "no-comments",
+        "no-prose",
+        "poteto-mode",
+        "reframe",
+        "sharpen",
+        "statechart",
+        "teach",
+        "why"
+      ],
+      "renameSkills": {
+        "unslop": "pstack-unslop"
+      },
+      "principlesPrefix": "principle-",
+      "principlesTargetDir": "skills/poteto-mode/principles",
+      "bundleTargetDir": "skills/poteto-mode/bundle",
+      "extraDirs": [
+        {
+          "src": "agents",
+          "dst": "skills/poteto-mode/agents"
+        }
+      ],
+      "extraFiles": [
+        {
+          "src": "agents/comment-sicko.md",
+          "dst": "skills/no-comments/comment-sicko.md"
+        },
+        {
+          "src": "LICENSE",
+          "dst": "skills/poteto-mode/LICENSE"
+        }
+      ],
+      "preserveFiles": [
+        "skills/pstack/SKILL.md"
+      ],
+      "patches": [
+        {
+          "type": "injectAfterHeading",
+          "target": "skills/poteto-mode/SKILL.md",
+          "heading": "# Poteto mode",
+          "content": "## Orca Runtime Adapter (pstack v0.15.51 MIT)\n\nThis bot runs in Orca rather than Cursor IDE. Keep every engineering principle and playbook below intact, applying these runtime mappings:\n\n- **Source & License**: Official `pstack` v0.15.51 by Lauren Tan (`https://github.com/cursor/plugins/tree/main/pstack`, MIT License in `./LICENSE`).\n- **Path lookup**:\n  - Top-level sibling skills live at `../<name>/SKILL.md` (`in-your-own-words`, `reframe`, `sharpen`, `how`, `why`, `teach`, `architect`, `interrogate`, `correct`, `no-prose`, `no-comments`, `create-verification-skill`, `create-formal-verification-skill`, `statechart`, `bro`, and prose `pstack-unslop`).\n  - All leaf principles live at `./principles/principle-<title>/SKILL.md`.\n  - Secondary bundled utilities live at `./bundle/<name>/SKILL.md`.\n  - Agent personas (`comment-sicko.md`, `poteto-agent.md`) live at `./agents/`.\n- **Subagents & Code Work**:\n  - For read-only research/audits (including `comment-sicko` or `/how` explorers), use native subagents and pass the persona/playbook path directly rather than looking for Cursor-only tools or rules.\n  - For actual repo code edits, hand off to an Orca worker in an isolated worktree (`orca orchestration worker-start ...`), and for cross-vendor adversarial checks use another available model/agent or cross-model Orca worker.\n- **Verification & Prose**:\n  - Substitute `pstack-unslop` for `unslop` to avoid colliding with UI `unslop` skills.\n  - Substitute local verification CLIs or your host browser tool for Cursor-internal `cursor-team-kit` commands."
+        },
+        {
+          "type": "injectAfterHeading",
+          "target": "skills/interrogate/SKILL.md",
+          "heading": "# Interrogate",
+          "content": "> **Orca note**: See `../poteto-mode/bundle/arena/SKILL.md` for fan-out structure; spawn independent read-only subagents or cross-model Orca workers to run failing proofs, and keep only findings verified by an actual failing command."
+        },
+        {
+          "type": "injectAfterHeading",
+          "target": "skills/no-comments/SKILL.md",
+          "heading": "# No comments",
+          "content": "> **Orca note**: Read `./comment-sicko.md` and run it via a dedicated read-only subagent on the target files/diff; hand accepted code fixes to an Orca worker when editing a repo."
+        },
+        {
+          "type": "replaceFrontmatter",
+          "target": "skills/pstack-unslop/SKILL.md",
+          "fields": {
+            "name": "pstack-unslop",
+            "description": "Lauren Tan's (@poteto) pstack prose anti-slop editor (30+ concrete rules to cut AI tells from writing, docs, and replies). Use for /pstack-unslop."
+          }
+        }
+      ]
+    }
+  }
+]

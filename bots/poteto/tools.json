@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "git",
+      "command": "git",
+      "check": "git --version",
+      "required": false,
+      "purpose": "Used for sparse-checkout of cursor/plugins/pstack (falls back to tarball if missing) and repo worktrees."
+    },
+    {
+      "name": "rg",
+      "command": "rg",
+      "check": "rg --version",
+      "required": false,
+      "purpose": "Fast codebase search recommended for /how, /why, /no-comments, and /architect workflows."
+    },
+    {
+      "name": "bun",
+      "command": "bun",
+      "check": "bun --version",
+      "required": false,
+      "purpose": "Optional runtime used by pstack statechart and poteto-mode TypeScript helper scripts."
+    },
+    {
+      "name": "gh",
+      "command": "gh",
+      "check": "gh --version",
+      "required": false,
+      "purpose": "Optional GitHub CLI for PR watch and review triage workflows."
+    },
+    {
+      "name": "orca",
+      "command": "orca",
+      "check": "orca --version",
+      "required": false,
+      "purpose": "Orca CLI for dispatching isolated worktree workers and cross-model adversarial verification."
+    }
+  ]
+}

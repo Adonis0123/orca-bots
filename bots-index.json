@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "bots": [
+    {
+      "slug": "mattpocockuk",
+      "displayName": "Matt Pocock (@mattpocockuk)",
+      "category": "engineering",
+      "summary": "British TypeScript and AI coding educator (Total TypeScript, AI Hero, mattpocock/skills). Covers brakes-before-speed Software Factories, deep grey-box architecture, and 27 promoted + 9 beta upstream skills.",
+      "summaryZh": "英国 TypeScript 与 AI 编程教育者（Total TypeScript、AI Hero、mattpocock/skills），涵盖先刹车后加速的软件工厂思路、深灰盒架构以及 27 个主推 + 9 个 beta 上游技能。",
+      "path": "bots/mattpocockuk",
+      "hasUpstreamSkills": true,
+      "hasTools": true,
+      "upstreamSkillsCount": 36
+    },
+    {
+      "slug": "poteto",
+      "displayName": "Lauren Tan (@poteto)",
+      "category": "engineering",
+      "summary": "Principal Engineer (Grok Bot / SpaceXSI, ex-Cursor, ex-Meta React Compiler 1.0, ex-Netflix). Covers inverted-pyramid determinism, codebase gardening, and official pstack (60 skills, 22 playbooks, 24 principles).",
+      "summaryZh": "Principal Engineer（Grok Bot / SpaceXSI，前 Cursor、Meta React Compiler 1.0、Netflix），涵盖倒金字塔确定性验证、代码库园艺治理与官方 pstack 工程技能栈（60 技能、22 剧本、24 原则）。",
+      "path": "bots/poteto",
+      "hasUpstreamSkills": true,
+      "hasTools": true,
+      "upstreamSkillsCount": 60
+    }
+  ]
+}

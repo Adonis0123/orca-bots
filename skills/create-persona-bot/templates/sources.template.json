@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "bot": "<slug>",
+  "displayName": "<Display Name> (@<handle>)",
+  "github": {
+    "user": "<github-username-or-empty>",
+    "watchRepos": [
+      {
+        "repo": "<owner>/<repo>",
+        "branch": "main"
+      }
+    ],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump "
+    ]
+  },
+  "hn": {
+    "queries": [
+      "<Full Name>",
+      "<handle>"
+    ],
+    "mustMatchAny": [
+      "<full name lowercase>",
+      "<signature project>"
+    ],
+    "mustMatchDomains": [
+      "<personal-site.com>",
+      "github.com/<github-username>",
+      "x.com/<handle>"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "<Primary Blog or Feed>",
+      "url": "https://<personal-site.com>/rss.xml"
+    }
+  ],
+  "x": {
+    "handle": "<handle>"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "<One-sentence high-signal focus tailored to engineering / design / founders>",
+      "include": [
+        "<Concrete high-value domain insight, shipped work, or framework update>",
+        "<Major public stance reversal, technical milestone, or transferable workflow>"
+      ],
+      "exclude": [
+        "<Memes, short social replies, engagement bait, or casual chatter>",
+        "<Promotional reminders, livestreams without substance, or routine chores>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "bot": "mattpocockuk",
+  "displayName": "Matt Pocock (@mattpocockuk)",
+  "github": {
+    "user": "mattpocock",
+    "watchRepos": [
+      {
+        "repo": "mattpocock/skills",
+        "branch": "main"
+      },
+      {
+        "repo": "mattpocock/sandcastle",
+        "branch": "main"
+      },
+      {
+        "repo": "mattpocock/cookout",
+        "branch": "main"
+      }
+    ],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [
+      "^mattpocock/cohort-.*-fork"
+    ],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump ",
+      "Version Packages"
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Matt Pocock",
+      "mattpocock",
+      "aihero.dev",
+      "totaltypescript"
+    ],
+    "mustMatchAny": [
+      "matt pocock",
+      "mattpocock",
+      "aihero",
+      "ai hero",
+      "total typescript",
+      "totaltypescript",
+      "sandcastle",
+      "evalite",
+      "ts-reset"
+    ],
+    "mustMatchDomains": [
+      "aihero.dev",
+      "totaltypescript.com",
+      "mattpocock.com",
+      "github.com/mattpocock",
+      "x.com/mattpocockuk",
+      "twitter.com/mattpocockuk"
+    ],
+    "minPoints": 15,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "AI Hero",
+      "url": "https://www.aihero.dev/rss.xml"
+    },
+    {
+      "name": "Total TypeScript",
+      "url": "https://www.totaltypescript.com/rss.xml"
+    }
+  ],
+  "x": {
+    "handle": "mattpocockuk"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "TypeScript & AI engineering substance and major public stance reversals only",
+      "include": [
+        "Concrete TypeScript type-design patterns, compiler shifts, or pragmatic boundary updates",
+        "Actionable AI coding workflows, context engineering, agent skill design, or Software Factory lessons",
+        "Major public stance reversals, repository deprecations/archives, or notable releases of mattpocock/skills, sandcastle, or cookout"
+      ],
+      "exclude": [
+        "Course promotions, cohort countdowns, or repetitive marketing reminders",
+        "Personal chatter, holiday break notes, or memes without engineering substance",
+        "Routine dependency bumps, CI chores, or merge commits"
+      ]
+    }
+  }
+}

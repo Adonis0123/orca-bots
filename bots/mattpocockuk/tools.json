@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "git",
+      "command": "git",
+      "check": "git --version",
+      "required": false,
+      "purpose": "Used by repository-scoped skills (worktrees, diffs, PR reviews) when dispatching Orca workers."
+    },
+    {
+      "name": "gh",
+      "command": "gh",
+      "check": "gh --version",
+      "required": false,
+      "purpose": "Optional GitHub CLI for /pr, /triage, and issue/PR inspection workflows."
+    },
+    {
+      "name": "tsc",
+      "command": "npx",
+      "check": "npx --no-install tsc --version",
+      "required": false,
+      "purpose": "TypeScript compiler feedback loop for strict type checking and deep-module verification."
+    },
+    {
+      "name": "orca",
+      "command": "orca",
+      "check": "orca --version",
+      "required": false,
+      "purpose": "Orca CLI for spawning isolated project worktree workers when running code-editing skills."
+    }
+  ]
+}

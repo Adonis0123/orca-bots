@@ -1,0 +1,22 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+
+# Local secrets & scratch
+.env
+.env.*
+.tmp/
+
+# Local Orca runtime files (never publish in blueprint repo)
+bot.json
+AGENTS.md
+CLAUDE.md
+MEMORY.md
+.orca-bots-install.json

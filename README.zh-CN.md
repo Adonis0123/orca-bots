@@ -1,0 +1,100 @@
+# orca-bots
+
+[English](README.md) | 简体中文
+
+面向 Orca 及兼容多 Agent IDE 的开源**人物 Bot 蓝图仓库**。每个蓝图将一手公开资料蒸馏的人格档案（`SOUL.md` + `memory/`）、锁定 40 位 Commit SHA 的上游技能源（`upstream.json`）、声明式零密钥工具箱（`tools.json`）以及跨平台动态监控模板（`sources.example.json`）打包在一起，支持零依赖一键安装与安全升级。
+
+> **免责声明（使用前请先阅读）**
+> - **非本人制作、无官方背书**：本仓库内所有人物蓝图均由社区基于公开资料独立整理，并非由人物本人或其所在公司制作、审阅、授权或背书。
+> - **仅基于公开资料、不代表本人立场**：全部事实、心智模型与表达样本均来自公开渠道（开源仓库、公开演讲、技术文章、播客与公开动态）。Bot 输出属于 AI 模拟推演，**不代表**人物本人的真实立场、个人意见或专业承诺。
+> - **不收录真人肖像图**：为避免肖像权与版权风险，本仓库不存放任何真人头像照片；安装后可在 Orca 设置中自行配置本地头像。
+> - **权利人快速下架通道**：如果您是相关人物本人或权利方，希望修改或下架某个蓝图，请提交标题为 `Takedown Request: <slug>` 的 GitHub Issue 或联系仓库维护者，我们将在核实后尽快移除。
+
+---
+
+## 已收录人物蓝图
+
+全部蓝图统一登记在 `bots-index.json`，支持按领域扩展（`engineering` / `design` / `founders`）：
+
+| Slug | 人物 | 领域分类 | 上游技能数 | 工具箱 | 简介 |
+| --- | --- | --- | ---: | :---: | --- |
+| [`mattpocockuk`](bots/mattpocockuk/) | Matt Pocock (`@mattpocockuk`) | `engineering` | 36（27 主推 + 9 beta） | 有 | 英国 TypeScript 与 AI 编程教育者；先刹车后加速的软件工厂、深灰盒架构与 `mattpocock/skills` v1.3.2 |
+| [`poteto`](bots/poteto/) | Lauren Tan (`@poteto`) | `engineering` | 60（17 顶层 + 24 原则 + 19 扩展） | 有 | Principal Engineer；倒金字塔确定性验证、代码库园艺治理与官方 `cursor/plugins/pstack` v0.15.51 |
+
+后续新增 UI 设计师（`design`）或创始人（`founders`，如马斯克等）时，直接沿用同一套目录结构、安装脚本和卫生门禁。
+
+---
+
+## 物理隔离架构
+
+`orca-bots` 将**可公开复用的蓝图内容**与**本机私有运行态**彻底隔开：
+
+- **由蓝图管理（支持安全升级）**：`SOUL.md`、`memory/public-facts.md`、公开专题语料（`memory/casebook.md`、`memory/voice.md`、`memory/genealogy-timeline.md`）、`skills/` 下的原创薄适配层，以及通过 `upstream.json` 锁 SHA 拉取的外部技能。
+- **归本机与 Orca 独占（升级绝不覆盖）**：`MEMORY.md`（仅首次安装时从 `MEMORY.seed.md` 生成）、`bot.json`、`AGENTS.md`、`CLAUDE.md`、`memory/corrections.md`、本地日志与同步游标。
+- **`SOUL.md` 冲突保护**：`scripts/install.py` 会把上次安装的 `SOUL.md` SHA-256 记在 `.orca-bots-install.json`。如果你改过本地 `SOUL.md`，升级时绝不覆盖，而是写出 `SOUL.upstream.md` 供手动合并。
+
+---
+
+## 安装方式
+
+### 方式一：零第三方依赖 Python 3 脚本（推荐）
+
+仅需 Python 3.9+ 标准库（有 `git` 时支持 sparse-checkout，无 `git` 自动退回 tarball 下载）。
+
+```bash
+# 查看已收录人物列表
+python3 scripts/install.py --list
+
+# 预演安装计划（不写磁盘、不联网）
+python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run
+
+# 安装（或安全升级）人物蓝图及锁版本上游技能
+python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk
+python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
+
+# 仅安装人格与薄适配层（跳过拉取外部上游技能）
+python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
+```
+
+### 方式二：复制 `INSTALL.md` 提示词交给 Orca Bot 执行
+
+打开对应蓝图的安装指引（如 [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) 或 [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)），复制其中的安装提示词直接发给任意 Orca Bot 或编程 Agent 即可完成安装。
+
+### 方式三：用 `npx skills add` 安装建新名人技能（`create-persona-bot`）
+
+本仓库在 [`skills/create-persona-bot/SKILL.md`](skills/create-persona-bot/SKILL.md) 提供了标准化创建名人 Bot 的完整技能（含「半小时轻快试聊版」与「6 步高保真标杆版」含封存集盲评流程）：
+
+```bash
+npx skills add <owner>/orca-bots --skill create-persona-bot
+# 或从本地克隆路径安装：
+npx skills add ./path/to/orca-bots --skill create-persona-bot
+```
+
+---
+
+## 工具箱与安全边界
+
+每个蓝图可通过 `tools.json`（`schemaVersion: 1`，含 `mcpHttp` 与 `cliHints`）声明配套工具，并受 CI 确定性门禁强制约束：
+
+1. **严格零密钥**：禁止写入任何 API Key、`Bearer` 令牌、URL query 密钥、本机绝对路径或本机端口（`localhost` / `127.0.0.1`）。
+2. **绝不静默执行本地命令**：`scripts/install.py` 读取 `tools.json` 后只打印清晰的人工配置指引（如 `orca bot tools add` 建议或可选 CLI 检查命令），绝不擅自安装依赖、注册远程 MCP 或执行本地脚本。
+3. **上游技能强锁 40 位 SHA**：`upstream.json` 必须锁死精确 40 位十六进制 Git Commit SHA 并保留上游 `LICENSE`，不在本仓库整包搬运第三方技能源码。
+
+---
+
+## 贡献新的人物蓝图
+
+1. 阅读 [`skills/create-persona-bot/SKILL.md`](skills/create-persona-bot/SKILL.md)，并套用 [`skills/create-persona-bot/templates/`](skills/create-persona-bot/templates/) 里的模板。
+2. 在 `bots/<slug>/` 下补齐 `SOUL.md`、`MEMORY.seed.md`、`memory/public-facts.md`、`upstream.json`、`tools.json`、`sources.example.json`、`INSTALL.md`，以及必要的原创薄适配层 `skills/`。
+3. 在 `bots-index.json` 登记元信息（`category` 选 `engineering`、`design` 或 `founders`）。
+4. 若需从本机已有 Bot 增量回导纯公开改动，请使用严格白名单导出脚本：
+   ```bash
+   python3 scripts/export_public.py --bot <slug> --bot-home ~/.orca/bots/<slug> --repo-root . --dry-run
+   ```
+5. 提交 PR 前本地跑通全部卫生门禁与单元测试：
+   ```bash
+   python3 scripts/check_hygiene.py
+   python3 -m unittest discover -s tests -p 'test_*.py' -v
+   ```
+
+许可协议与第三方归属见 `LICENSE` 和 `THIRD-PARTY-NOTICES.md`。

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "mattpocock-skills",
+    "repo": "mattpocock/skills",
+    "branch": "main",
+    "sha": "61703f8f71d668e40369940cc95e0d758d02e67b",
+    "version": "1.3.2",
+    "license": "MIT",
+    "fetchMode": "tarball",
+    "subpath": "",
+    "installMapping": {
+      "mode": "claude-plugin-skills",
+      "pluginManifest": ".claude-plugin/plugin.json",
+      "promotedTargetDir": "skills",
+      "betaSourceDir": "skills/in-progress",
+      "betaFallbackBuckets": [
+        "skills/engineering",
+        "skills/productivity"
+      ],
+      "betaTargetDir": "skills/matt-skills-pack/beta-skills",
+      "extraFiles": [
+        {
+          "src": "LICENSE",
+          "dst": "skills/matt-skills-pack/LICENSE"
+        },
+        {
+          "src": "README.md",
+          "dst": "skills/matt-skills-pack/UPSTREAM-README.md"
+        },
+        {
+          "src": "GLOSSARY.md",
+          "dst": "skills/matt-skills-pack/governance/GLOSSARY.md"
+        },
+        {
+          "src": "SCOPE.md",
+          "dst": "skills/matt-skills-pack/governance/SCOPE.md"
+        }
+      ],
+      "extraDirs": [
+        {
+          "src": ".out-of-scope",
+          "fallbackSrc": "out-of-scope",
+          "dst": "skills/matt-skills-pack/governance/out-of-scope"
+        }
+      ],
+      "preserveFiles": [
+        "skills/matt-skills-pack/SKILL.md"
+      ]
+    }
+  }
+]
