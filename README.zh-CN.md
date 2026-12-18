@@ -37,6 +37,17 @@
 
 ## 安装方式
 
+### 前置步骤：先在 Orca 里新建空 Bot
+
+Orca 通过界面或卡片确认来注册 Bot。直接把文件写进 `~/.orca/bots/<slug>` **不会**让 Bot 自动出现在 Orca 左侧栏，后续在界面新建同名 Bot 时还可能因目录已占用而被改建成 `<slug>-2`。
+
+请按当前所处会话先创建空 Bot：
+
+1. **在 Orca 界面新建（推荐，任何场景通用）**：点击左侧 Bots 栏的 `+`（**新建 bot 或群组 -> 新建 bot**），名称填对应 slug（如 `mattpocockuk` 或 `poteto`），**身份/简介留空**，选好运行电脑（本机或 WSL）与智能体/模型，点击**创建**。
+2. **仅在已有 Bot 对话内可用**：执行 `orca bot create --offer --name <slug> --purpose "..."` 并在聊天卡片中点击确认。注意：在普通工作区会话或终端里运行 `orca bot create --offer` 会直接报错 `Run this from a bot's chat`，Orca 也没有静默新建 Bot 的 CLI 命令。
+
+如果新建空 Bot 时把「身份」留空，首次运行 `scripts/install.py` 会自动识别 Orca 生成的默认空白 `SOUL.md` 和 `MEMORY.md`，无需加 `--force-switch-slug` 即可干净写入正式蓝图与种子记忆（`bot.json`、`AGENTS.md`、`CLAUDE.md` 保持不动）。如果创建时填过自定义身份或手动改过 `SOUL.md`，脚本会默认保护原文件：需加 `--force-switch-slug` 安装并核对生成的 `SOUL.upstream.md`，手动替换 `SOUL.md` 后再运行一次 `--skip-upstream` 即可把新 SHA-256 写入 `.orca-bots-install.json`，让后续升级自动生效。
+
 ### 方式一：让 AI 助手帮你一键安装（推荐）
 
 直接复制下面这段提示词，发给 Orca、Claude Code、Codex、Grok、Antigravity 或 Cursor（把 `mattpocockuk` 换成 `poteto` 或 `bots-index.json` 里的其他 slug）：
@@ -44,10 +55,11 @@
 ```text
 请帮我从 https://github.com/Adonis0123/orca-bots 安装或安全升级 `mattpocockuk` 人物 Bot：
 1. 把 https://github.com/Adonis0123/orca-bots.git 克隆到临时目录（例如 `mktemp -d`），先跑 `python3 scripts/install.py --list` 确认 `mattpocockuk` 蓝图存在。
-2. 目标目录为 `~/.orca/bots/mattpocockuk`。如果当前在 Orca 里且这个 Bot 还没创建，先帮我建好（例如用 `orca bot create --offer --name mattpocockuk --purpose "Matt Pocock 人物蓝图（来自 orca-bots）"`）或先跟我确认目标目录。
-3. 先跑 `python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run` 让我看变更计划。如果脚本提示目录里已有 `SOUL.md` 且缺少 `.orca-bots-install.json`，先读一眼内容：确认是 Orca 新建时的默认空白模板后再加 `--force-switch-slug` 安装（并把 `SOUL.upstream.md` 替换到 `SOUL.md`）；如果是我自己改过的内容，绝不覆盖，先给我看差异。
-4. 确认后去掉 `--dry-run` 正式安装，确保不改动已有的 `MEMORY.md`、`bot.json`、`AGENTS.md`、`CLAUDE.md` 和 `memory/corrections.md`。
+2. 先检查 `orca bot list` 和 `~/.orca/bots/mattpocockuk` 是否已有该 Bot。若尚未创建，切勿提前写目录（否则之后在 Orca 新建同名 Bot 可能生成 `mattpocockuk-2`）：若你正在已有 Bot 对话里，可发 `orca bot create --offer --name mattpocockuk --purpose "Matt Pocock 人物蓝图（来自 orca-bots）"`；若在普通会话或终端里（该命令会报 `Run this from a bot's chat`），先引导我在 Orca 左侧栏点 `+ -> 新建 bot`，名称填 `mattpocockuk` 且身份留空，建好确认目录后再继续。
+3. 先跑 `python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run` 让我看变更计划。对身份留空的新建空 Bot，`install.py` 会自动识别 Orca 默认空白 `SOUL.md`/`MEMORY.md`（显示 `replaced-starter` / `seeded-over-starter`），无需 `--force-switch-slug`。若 `SOUL.md` 含自定义内容（如 `--purpose` 写入的简介）且缺少 `.orca-bots-install.json`，先给我看内容再确认是否加 `--force-switch-slug`；若把 `SOUL.upstream.md` 替换到 `SOUL.md`，随后补跑一次 `--skip-upstream` 记录 SHA-256。
+4. 确认后去掉 `--dry-run` 正式安装，确保不改动已有的自定义 `MEMORY.md`、`bot.json`、`AGENTS.md`、`CLAUDE.md` 和 `memory/corrections.md`。
 5. 验收目标目录里的 `SOUL.md` 和 `memory/public-facts.md` 已就位，只打印 `tools.json` 里的手动配置建议（不要自动执行里面的命令），完成后删掉临时克隆目录。
+6. （可选）如果我也希望同步换上人物当前的 X 头像，请从 `bots/mattpocockuk/sources.example.json` 读取 `x.handle`，在本机临时下载最新头像后通过 Orca 的「编辑 bot 头像 -> 上传」完成设置（绝不把图片提交进 `orca-bots`），完成后删掉临时图片。
 ```
 
 每个蓝图目录也附带了独立安装说明：[`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) 与 [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)。
@@ -74,7 +86,9 @@ python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
 ```
 
-如果你先在 Orca 里新建了同名 Bot，Orca 会生成默认模板 `SOUL.md` 且没有 `.orca-bots-install.json`。这时给安装命令加上 `--force-switch-slug`，安装完核对 `SOUL.md` 和生成的 `SOUL.upstream.md`，确认是空白模板再替换即可。
+先在 Orca 新建空 Bot 且把「身份」留空时，`scripts/install.py` 会自动识别默认空白模板 `SOUL.md` 与 `MEMORY.md`，直接安装即可，无需额外参数。如果建 Bot 时填了自定义身份，首次安装需加 `--force-switch-slug`，比对 `SOUL.md` 与生成的 `SOUL.upstream.md` 并替换后，再跑一次 `--skip-upstream` 同步 SHA-256。
+
+**可选头像配置**：出于肖像权与版权保护，`orca-bots` 绝不收录头像图片。如果希望本机 Bot 使用人物在 X 上的最新头像，可按 `bots/<slug>/sources.example.json` 里的 `x.handle` 在本机临时拉取头像图片，在 Orca 中点击**编辑 bot 头像 -> 上传**完成设置，用完删除临时文件。
 
 ### 方式三：安装建新名人技能（`create-persona-bot`）
 

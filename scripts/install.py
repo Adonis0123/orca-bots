@@ -41,6 +41,14 @@ REPO_RE = re.compile(r"\A[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
 SLUG_RE = re.compile(r"\A[a-z0-9-]+\Z")
 SKILL_NAME_RE = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9._-]*\Z")
 INSTALL_STATE_FILENAME = ".orca-bots-install.json"
+ORCA_STARTER_SOUL_RE = re.compile(
+    r"\A# (?P<name>[^\r\n]+)\r?\n\r?\n"
+    r"Describe (?P=name) here: what it is for, how it talks, and what it must never do\.\r?\n?\Z"
+)
+ORCA_STARTER_MEMORY_RE = re.compile(
+    r"\A# Memory\r?\n\r?\n"
+    r"One line per fact, newest first\. Longer notes go in memory/<topic>\.md\.\r?\n?\Z"
+)
 PROTECTED_RUNTIME_FILES_LOWER = {
     "memory.md",
     "bot.json",
@@ -57,6 +65,22 @@ def default_repo_root() -> Path:
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def is_orca_starter_soul(data: bytes) -> bool:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return bool(ORCA_STARTER_SOUL_RE.fullmatch(text))
+
+
+def is_orca_starter_memory(data: bytes) -> bool:
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return False
+    return bool(ORCA_STARTER_MEMORY_RE.fullmatch(text))
 
 
 def load_json(path: Path) -> Any:
@@ -959,8 +983,15 @@ def install_bot(
     memory_dir = _assert_no_symlink_chain(bot_home_real, Path("memory"))
     skills_dir = _assert_no_symlink_chain(bot_home_real, Path("skills"))
 
-    if not has_state_file and soul_dst.exists():
-        cur_soul_sha = sha256_bytes(soul_dst.read_bytes())
+    existing_soul_bytes = soul_dst.read_bytes() if soul_dst.exists() else None
+    starter_soul_detected = (
+        not has_state_file
+        and existing_soul_bytes is not None
+        and is_orca_starter_soul(existing_soul_bytes)
+    )
+
+    if not has_state_file and existing_soul_bytes is not None and not starter_soul_detected:
+        cur_soul_sha = sha256_bytes(existing_soul_bytes)
         if cur_soul_sha != new_soul_sha and not force_switch_slug:
             raise RuntimeError(
                 f"Target {bot_home} already contains a manually created SOUL.md without "
@@ -981,14 +1012,20 @@ def install_bot(
     # 1. Conflict-safe SOUL.md install / upgrade
     soul_upstream_written = False
 
-    if not soul_dst.exists():
+    if existing_soul_bytes is None:
         soul_status = "created"
         recorded_soul_sha = new_soul_sha
         if not dry_run:
             _assert_no_symlink_chain(bot_home_real, Path("SOUL.md"))
             soul_dst.write_bytes(new_soul_bytes)
+    elif starter_soul_detected:
+        soul_status = "replaced-starter"
+        recorded_soul_sha = new_soul_sha
+        if not dry_run:
+            _assert_no_symlink_chain(bot_home_real, Path("SOUL.md"))
+            soul_dst.write_bytes(new_soul_bytes)
     else:
-        cur_soul_sha = sha256_bytes(soul_dst.read_bytes())
+        cur_soul_sha = sha256_bytes(existing_soul_bytes)
         if cur_soul_sha == new_soul_sha:
             soul_status = "unchanged"
             recorded_soul_sha = new_soul_sha
@@ -1006,9 +1043,15 @@ def install_bot(
                 _assert_no_symlink_chain(bot_home_real, Path("SOUL.upstream.md"))
                 soul_upstream_dst.write_bytes(new_soul_bytes)
 
-    # 2. Seed MEMORY.md ONLY if missing; never touch existing MEMORY.md
+    # 2. Seed MEMORY.md ONLY if missing or untouched Orca starter template on first install;
+    #    never overwrite custom MEMORY.md or touch MEMORY.md on subsequent upgrades.
     if not memory_dst.exists():
         memory_status = "seeded"
+        if not dry_run:
+            _assert_no_symlink_chain(bot_home_real, Path("MEMORY.md"))
+            memory_dst.write_bytes(seed_src.read_bytes())
+    elif not has_state_file and is_orca_starter_memory(memory_dst.read_bytes()):
+        memory_status = "seeded-over-starter"
         if not dry_run:
             _assert_no_symlink_chain(bot_home_real, Path("MEMORY.md"))
             memory_dst.write_bytes(seed_src.read_bytes())
@@ -1133,6 +1176,11 @@ def install_bot(
             "  NOTICE: Local SOUL.md has custom edits and was NOT overwritten. "
             "Review SOUL.upstream.md and merge manually."
         )
+        if not recorded_soul_sha:
+            print(
+                "  HINT: If you replace SOUL.md with SOUL.upstream.md, re-run with "
+                "--skip-upstream once so future upgrades track its SHA-256."
+            )
     print(f"  MEMORY.md: {memory_status} (protected runtime files untouched)")
     print(
         f"  memory/*.md: +{memory_stats['created']} ~{memory_stats['updated']} "

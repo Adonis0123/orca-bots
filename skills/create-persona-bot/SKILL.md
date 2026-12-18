@@ -95,13 +95,16 @@ Prove the distilled persona actually beats a vanilla base model:
 2. Only AFTER permanently recording the blind pre-polish score, fold the 4 verified holdout facts transparently into `SOUL.md`, `memory/public-facts.md`, `memory/casebook.md`, and `memory/genealogy-timeline.md`. Do NOT re-run the same holdout questions after unlocking them.
 
 ### Step 6: Install in Orca & Wire Up Monitoring
-1. Install with the zero-dependency installer:
+1. Create the empty bot in Orca first (so Orca registers it in the sidebar and creates `~/.orca/bots/<slug>` instead of a later `<slug>-2` suffix):
+   - **Recommended (any session):** In Orca's Bots sidebar, click `+ -> New bot`, name it `<slug>`, leave the identity field blank, choose the target computer and agent, then click Create.
+   - **Inside an existing bot chat only:** `orca bot create --offer --name <slug> --purpose "..."` (fails with `Run this from a bot's chat` in regular workspace chats or terminals).
+2. Install with the zero-dependency installer (untouched Orca starter `SOUL.md` and `MEMORY.md` are replaced cleanly without `--force-switch-slug`; if you entered a custom purpose, pass `--force-switch-slug`, replace `SOUL.md` with `SOUL.upstream.md`, then re-run once with `--skip-upstream` to record its SHA-256):
    ```bash
    python3 scripts/install.py <slug> --bot-home ~/.orca/bots/<slug> --dry-run
    python3 scripts/install.py <slug> --bot-home ~/.orca/bots/<slug>
    ```
-2. Configure your local avatar directly in Orca settings (do not commit portrait photos to `orca-bots`).
-3. Copy `bots/<slug>/sources.example.json` into your local monitoring engine if you want periodic zero-token probes and silent-when-empty `orca-home` proactive briefings.
+3. Configure your local avatar directly in Orca settings (do not commit portrait or artwork images to `orca-bots`; if the user wants the persona's current X avatar locally, fetch it on-demand from `x.handle` in `sources.example.json`, upload via Orca's **Edit bot avatar -> Upload**, and delete the temp file).
+4. Copy `bots/<slug>/sources.example.json` into your local monitoring engine if you want periodic zero-token probes and silent-when-empty `orca-home` proactive briefings.
 
 ---
 

@@ -37,6 +37,17 @@ Future blueprints in `design` (e.g., UI/interaction craft leaders) and `founders
 
 ## Installation
 
+### Before You Install: Create the Empty Bot in Orca First
+
+Orca registers bots through its UI or an accepted offer card. Writing files directly into `~/.orca/bots/<slug>` does **not** make a bot appear in Orca's sidebar, and creating a same-name bot afterward can cause Orca to create `<slug>-2` instead.
+
+Create the empty bot first using whichever path fits your current session:
+
+1. **In Orca UI (recommended, works from any session):** Click `+` (**New bot or group -> New bot**) in the Bots sidebar, enter the slug as the name (e.g. `mattpocockuk` or `poteto`), leave the identity/purpose box blank, pick your target computer (local or WSL) and agent/model, then click **Create**.
+2. **Inside an existing bot chat only:** Run `orca bot create --offer --name <slug> --purpose "..."` and accept the creation card. Note that `orca bot create --offer` fails with `Run this from a bot's chat` in a regular workspace chat or terminal, and Orca has no silent CLI command to create bots.
+
+When you create a blank bot in Orca UI (identity left empty), `scripts/install.py` automatically detects Orca's untouched starter `SOUL.md` and `MEMORY.md` on first install and replaces them cleanly without `--force-switch-slug` (while leaving `bot.json`, `AGENTS.md`, and `CLAUDE.md` untouched). If you filled in a custom identity/purpose or edited `SOUL.md`, `install.py` protects it: pass `--force-switch-slug`, review `SOUL.upstream.md`, and if you replace `SOUL.md` with `SOUL.upstream.md`, re-run once with `--skip-upstream` so `.orca-bots-install.json` records its SHA-256 for future upgrades.
+
 ### Option 1: Let Your AI Agent Install It (Recommended)
 
 Copy and paste this prompt into Orca, Claude Code, Codex, Grok, Antigravity, or Cursor (replace `mattpocockuk` with `poteto` or another slug from `bots-index.json`):
@@ -44,10 +55,11 @@ Copy and paste this prompt into Orca, Claude Code, Codex, Grok, Antigravity, or 
 ```text
 Install or safely upgrade the `mattpocockuk` persona bot from https://github.com/Adonis0123/orca-bots:
 1. Clone https://github.com/Adonis0123/orca-bots.git into a temporary directory (e.g., `mktemp -d`) and run `python3 scripts/install.py --list` to verify the `mattpocockuk` blueprint.
-2. Target `~/.orca/bots/mattpocockuk`. If I am in Orca and that bot does not exist yet, help me create it first (for example via `orca bot create --offer --name mattpocockuk --purpose "Matt Pocock persona blueprint from orca-bots"`) or confirm the target path with me before writing.
-3. Run `python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run` first and show me the planned changes. If `install.py` warns that a `SOUL.md` already exists without `.orca-bots-install.json`, inspect it first: only re-run with `--force-switch-slug` after confirming with me whether it is Orca's blank starter template (then replace `SOUL.md` with `SOUL.upstream.md`) or my custom edits (never overwrite custom edits; show the diff).
-4. Run the install without `--dry-run`, leaving `MEMORY.md`, `bot.json`, `AGENTS.md`, `CLAUDE.md`, and `memory/corrections.md` untouched.
+2. Check whether `mattpocockuk` already exists in Orca (`orca bot list` and `~/.orca/bots/mattpocockuk`). If it does not exist yet, do NOT write `~/.orca/bots/mattpocockuk` before Orca creates it (or Orca may later create `mattpocockuk-2`). If you are running inside an existing bot chat, propose it with `orca bot create --offer --name mattpocockuk --purpose "Matt Pocock persona blueprint from orca-bots"`; otherwise (`orca bot create --offer` fails outside a bot chat), ask me to click `+ -> New bot` in Orca's Bots sidebar, name it `mattpocockuk`, leave the identity field blank, and confirm once created.
+3. Run `python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run` first and show me the planned changes. For a brand-new blank Orca bot, `install.py` automatically detects Orca's untouched starter `SOUL.md` and `MEMORY.md` (`replaced-starter` / `seeded-over-starter`) with no `--force-switch-slug` needed. If `SOUL.md` already has custom text (such as a `--purpose` line) without `.orca-bots-install.json`, inspect it with me first: pass `--force-switch-slug` only after confirmation, and if I replace `SOUL.md` with `SOUL.upstream.md`, re-run once with `--skip-upstream` to record its SHA-256.
+4. Run the install without `--dry-run`, leaving existing custom `MEMORY.md`, `bot.json`, `AGENTS.md`, `CLAUDE.md`, and `memory/corrections.md` untouched.
 5. Verify `SOUL.md` and `memory/public-facts.md` exist in the target folder, print any `tools.json` manual setup notes without auto-executing commands, and remove the temporary clone when done.
+6. (Optional) If I also ask to set the bot's avatar to their current X profile picture, read `x.handle` from `bots/mattpocockuk/sources.example.json`, fetch the latest avatar locally to a temp file, upload it via Orca's Edit bot avatar -> Upload flow (never commit images into `orca-bots`), and delete the temp file afterward.
 ```
 
 Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) and [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md).
@@ -74,7 +86,9 @@ python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
 ```
 
-If you created a brand-new bot in Orca first, Orca writes a starter `SOUL.md` without `.orca-bots-install.json`. Re-run with `--force-switch-slug`, then compare `SOUL.md` with the generated `SOUL.upstream.md` and replace it if it is only the default starter template.
+If you created a blank bot in Orca first (identity field left empty), `scripts/install.py` recognizes Orca's default starter `SOUL.md` and `MEMORY.md` automatically and installs cleanly with no extra flags. If you entered a custom identity/purpose when creating the bot, pass `--force-switch-slug`, compare `SOUL.md` with `SOUL.upstream.md`, and after replacing `SOUL.md` run `--skip-upstream` once so future upgrades track its SHA-256.
+
+**Optional avatar:** Portraits and custom artwork are never committed to `orca-bots`. If you want the persona's current X profile picture on your local bot, read `x.handle` from `bots/<slug>/sources.example.json`, download it locally to a temporary file, upload it via Orca's **Edit bot avatar -> Upload**, and delete the temporary file.
 
 ### Option 3: Install the Persona Builder Skill (`create-persona-bot`)
 

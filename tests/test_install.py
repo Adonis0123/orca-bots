@@ -512,6 +512,87 @@ class TestInstaller(unittest.TestCase):
             self.assertTrue((bot_home / "skills" / "poteto-mode" / "LICENSE").is_file())
             self.assertTrue((bot_home / "skills" / "pstack" / "SKILL.md").is_file())
 
+    def test_orca_starter_templates_replaced_cleanly_on_first_install(self) -> None:
+        starter_soul = (
+            "# mattpocockuk\n\n"
+            "Describe mattpocockuk here: what it is for, how it talks, and what it must never do.\n"
+        )
+        starter_memory = (
+            "# Memory\n\n"
+            "One line per fact, newest first. Longer notes go in memory/<topic>.md.\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo_copy = tmp_path / "repo"
+            shutil.copytree(REPO_ROOT, repo_copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+
+            # 1. Fresh Orca bot with untouched starter SOUL.md and MEMORY.md installs cleanly without force flag
+            bot_home = tmp_path / "orca-fresh"
+            bot_home.mkdir()
+            (bot_home / "SOUL.md").write_text(starter_soul, encoding="utf-8")
+            (bot_home / "MEMORY.md").write_text(starter_memory, encoding="utf-8")
+            (bot_home / "bot.json").write_text('{"id":"orca-id"}\n', encoding="utf-8")
+            (bot_home / "AGENTS.md").write_text("# mattpocockuk\n", encoding="utf-8")
+            (bot_home / "CLAUDE.md").write_text("@AGENTS.md\n", encoding="utf-8")
+
+            dry = installer.install_bot(
+                "mattpocockuk", bot_home, repo_root=repo_copy, dry_run=True, skip_upstream=True
+            )
+            self.assertEqual(dry["soulStatus"], "replaced-starter")
+            self.assertEqual(dry["memoryStatus"], "seeded-over-starter")
+            self.assertEqual((bot_home / "SOUL.md").read_text(encoding="utf-8"), starter_soul)
+            self.assertEqual((bot_home / "MEMORY.md").read_text(encoding="utf-8"), starter_memory)
+
+            res = installer.install_bot(
+                "mattpocockuk", bot_home, repo_root=repo_copy, skip_upstream=True
+            )
+            self.assertEqual(res["soulStatus"], "replaced-starter")
+            self.assertEqual(res["memoryStatus"], "seeded-over-starter")
+            self.assertFalse(res["soulUpstreamWritten"])
+            self.assertEqual(
+                (bot_home / "SOUL.md").read_bytes(),
+                (repo_copy / "bots" / "mattpocockuk" / "SOUL.md").read_bytes(),
+            )
+            self.assertEqual(
+                (bot_home / "MEMORY.md").read_bytes(),
+                (repo_copy / "bots" / "mattpocockuk" / "MEMORY.seed.md").read_bytes(),
+            )
+            self.assertEqual((bot_home / "bot.json").read_text(encoding="utf-8"), '{"id":"orca-id"}\n')
+            self.assertEqual((bot_home / "AGENTS.md").read_text(encoding="utf-8"), "# mattpocockuk\n")
+            self.assertEqual((bot_home / "CLAUDE.md").read_text(encoding="utf-8"), "@AGENTS.md\n")
+
+            # Subsequent upstream SOUL.md update upgrades cleanly because soulSha256 was recorded
+            bp_soul = repo_copy / "bots" / "mattpocockuk" / "SOUL.md"
+            v2_soul = bp_soul.read_text(encoding="utf-8") + "\n<!-- v2 -->\n"
+            bp_soul.write_text(v2_soul, encoding="utf-8")
+            (bot_home / "MEMORY.md").write_text(starter_memory, encoding="utf-8")
+            res_upgrade = installer.install_bot(
+                "mattpocockuk", bot_home, repo_root=repo_copy, skip_upstream=True
+            )
+            self.assertEqual(res_upgrade["soulStatus"], "updated")
+            self.assertEqual(res_upgrade["memoryStatus"], "preserved")
+            self.assertEqual((bot_home / "MEMORY.md").read_text(encoding="utf-8"), starter_memory)
+
+            # 2. Even one extra line in starter SOUL.md must still be protected as manual edits
+            edited_soul_home = tmp_path / "edited-soul"
+            edited_soul_home.mkdir()
+            (edited_soul_home / "SOUL.md").write_text(starter_soul + "\nCustom note.\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                installer.install_bot("mattpocockuk", edited_soul_home, repo_root=repo_copy, skip_upstream=True)
+
+            # 3. Custom line in MEMORY.md with starter SOUL.md replaces SOUL.md but preserves MEMORY.md
+            edited_mem_home = tmp_path / "edited-mem"
+            edited_mem_home.mkdir()
+            custom_mem = starter_memory + "\n- 2026-12-18: User fact\n"
+            (edited_mem_home / "SOUL.md").write_text(starter_soul, encoding="utf-8")
+            (edited_mem_home / "MEMORY.md").write_text(custom_mem, encoding="utf-8")
+            res_mem = installer.install_bot(
+                "mattpocockuk", edited_mem_home, repo_root=repo_copy, skip_upstream=True
+            )
+            self.assertEqual(res_mem["soulStatus"], "replaced-starter")
+            self.assertEqual(res_mem["memoryStatus"], "preserved")
+            self.assertEqual((edited_mem_home / "MEMORY.md").read_text(encoding="utf-8"), custom_mem)
+
 
 if __name__ == "__main__":
     unittest.main()
