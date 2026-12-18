@@ -128,7 +128,7 @@ Before opening a Pull Request to `orca-bots`:
    - `upstream.json` (array; every entry pinned to a 40-char hex `sha`)
    - `tools.json` (`schemaVersion: 1`, zero secrets, bare CLI names only)
    - `sources.example.json` (zero local paths, includes domain-tuned `proactiveBriefing.signalFilter`)
-   - `INSTALL.md` (includes disclaimer, avatar note, and copy-paste Orca prompt)
+   - `INSTALL.md` (includes disclaimer, avatar note, and a ready-to-copy AI-install prompt with the real `https://github.com/Adonis0123/orca-bots` URL and zero `<owner>`/`<repo-path>` placeholders)
    - `skills/` (optional; ONLY original thin adapters, never vendored third-party packs)
 2. **Index & Attribution updated:**
    - Add entry to `bots-index.json` with accurate `category`, `hasUpstreamSkills`, `hasTools`, and `upstreamSkillsCount`.

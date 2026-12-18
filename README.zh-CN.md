@@ -37,11 +37,29 @@
 
 ## 安装方式
 
-### 方式一：零第三方依赖 Python 3 脚本（推荐）
+### 方式一：让 AI 助手帮你一键安装（推荐）
+
+直接复制下面这段提示词，发给 Orca、Claude Code、Codex、Grok、Antigravity 或 Cursor（把 `mattpocockuk` 换成 `poteto` 或 `bots-index.json` 里的其他 slug）：
+
+```text
+请帮我从 https://github.com/Adonis0123/orca-bots 安装或安全升级 `mattpocockuk` 人物 Bot：
+1. 把 https://github.com/Adonis0123/orca-bots.git 克隆到临时目录（例如 `mktemp -d`），先跑 `python3 scripts/install.py --list` 确认 `mattpocockuk` 蓝图存在。
+2. 目标目录为 `~/.orca/bots/mattpocockuk`。如果当前在 Orca 里且这个 Bot 还没创建，先帮我建好（例如用 `orca bot create --offer --name mattpocockuk --purpose "Matt Pocock 人物蓝图（来自 orca-bots）"`）或先跟我确认目标目录。
+3. 先跑 `python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run` 让我看变更计划。如果脚本提示目录里已有 `SOUL.md` 且缺少 `.orca-bots-install.json`，先读一眼内容：确认是 Orca 新建时的默认空白模板后再加 `--force-switch-slug` 安装（并把 `SOUL.upstream.md` 替换到 `SOUL.md`）；如果是我自己改过的内容，绝不覆盖，先给我看差异。
+4. 确认后去掉 `--dry-run` 正式安装，确保不改动已有的 `MEMORY.md`、`bot.json`、`AGENTS.md`、`CLAUDE.md` 和 `memory/corrections.md`。
+5. 验收目标目录里的 `SOUL.md` 和 `memory/public-facts.md` 已就位，只打印 `tools.json` 里的手动配置建议（不要自动执行里面的命令），完成后删掉临时克隆目录。
+```
+
+每个蓝图目录也附带了独立安装说明：[`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) 与 [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)。
+
+### 方式二：零第三方依赖 Python 3 脚本（手动命令行）
 
 仅需 Python 3.9+ 标准库（有 `git` 时支持 sparse-checkout，无 `git` 自动退回 tarball 下载）。
 
 ```bash
+git clone https://github.com/Adonis0123/orca-bots.git
+cd orca-bots
+
 # 查看已收录人物列表
 python3 scripts/install.py --list
 
@@ -56,18 +74,22 @@ python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
 ```
 
-### 方式二：复制 `INSTALL.md` 提示词交给 Orca Bot 执行
+如果你先在 Orca 里新建了同名 Bot，Orca 会生成默认模板 `SOUL.md` 且没有 `.orca-bots-install.json`。这时给安装命令加上 `--force-switch-slug`，安装完核对 `SOUL.md` 和生成的 `SOUL.upstream.md`，确认是空白模板再替换即可。
 
-打开对应蓝图的安装指引（如 [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) 或 [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)），复制其中的安装提示词直接发给任意 Orca Bot 或编程 Agent 即可完成安装。
-
-### 方式三：用 `npx skills add` 安装建新名人技能（`create-persona-bot`）
+### 方式三：安装建新名人技能（`create-persona-bot`）
 
 本仓库在 [`skills/create-persona-bot/SKILL.md`](skills/create-persona-bot/SKILL.md) 提供了标准化创建名人 Bot 的完整技能（含「半小时轻快试聊版」与「6 步高保真标杆版」含封存集盲评流程）：
 
 ```bash
-npx skills add <owner>/orca-bots --skill create-persona-bot
+npx skills add Adonis0123/orca-bots --skill create-persona-bot
 # 或从本地克隆路径安装：
 npx skills add ./path/to/orca-bots --skill create-persona-bot
+```
+
+也可以直接发给 AI 助手帮你装：
+
+```text
+请帮我从 https://github.com/Adonis0123/orca-bots 安装 `skills/create-persona-bot` 技能到我的本机技能目录（有 `npx skills` 时直接跑 `npx skills add Adonis0123/orca-bots --skill create-persona-bot`，否则从临时克隆拷贝并清理临时目录），完成后确认 `SKILL.md` 和 `templates/` 可读。
 ```
 
 ---

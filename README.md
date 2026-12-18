@@ -37,11 +37,29 @@ Future blueprints in `design` (e.g., UI/interaction craft leaders) and `founders
 
 ## Installation
 
-### Option 1: Zero-Dependency Python 3 Installer (Recommended)
+### Option 1: Let Your AI Agent Install It (Recommended)
+
+Copy and paste this prompt into Orca, Claude Code, Codex, Grok, Antigravity, or Cursor (replace `mattpocockuk` with `poteto` or another slug from `bots-index.json`):
+
+```text
+Install or safely upgrade the `mattpocockuk` persona bot from https://github.com/Adonis0123/orca-bots:
+1. Clone https://github.com/Adonis0123/orca-bots.git into a temporary directory (e.g., `mktemp -d`) and run `python3 scripts/install.py --list` to verify the `mattpocockuk` blueprint.
+2. Target `~/.orca/bots/mattpocockuk`. If I am in Orca and that bot does not exist yet, help me create it first (for example via `orca bot create --offer --name mattpocockuk --purpose "Matt Pocock persona blueprint from orca-bots"`) or confirm the target path with me before writing.
+3. Run `python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --dry-run` first and show me the planned changes. If `install.py` warns that a `SOUL.md` already exists without `.orca-bots-install.json`, inspect it first: only re-run with `--force-switch-slug` after confirming with me whether it is Orca's blank starter template (then replace `SOUL.md` with `SOUL.upstream.md`) or my custom edits (never overwrite custom edits; show the diff).
+4. Run the install without `--dry-run`, leaving `MEMORY.md`, `bot.json`, `AGENTS.md`, `CLAUDE.md`, and `memory/corrections.md` untouched.
+5. Verify `SOUL.md` and `memory/public-facts.md` exist in the target folder, print any `tools.json` manual setup notes without auto-executing commands, and remove the temporary clone when done.
+```
+
+Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) and [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md).
+
+### Option 2: Zero-Dependency Python 3 Installer (Manual CLI)
 
 Requires only Python 3.9+ (standard library only; `git` is optional and used for sparse-checkout when available, with automatic tarball fallback).
 
 ```bash
+git clone https://github.com/Adonis0123/orca-bots.git
+cd orca-bots
+
 # List available personas
 python3 scripts/install.py --list
 
@@ -56,20 +74,24 @@ python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
 ```
 
-### Option 2: Copy-Paste Prompt for Any Orca Bot
-
-Open `bots/<slug>/INSTALL.md` (for example [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) or [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)) and paste the installation prompt into an Orca session or coding agent.
+If you created a brand-new bot in Orca first, Orca writes a starter `SOUL.md` without `.orca-bots-install.json`. Re-run with `--force-switch-slug`, then compare `SOUL.md` with the generated `SOUL.upstream.md` and replace it if it is only the default starter template.
 
 ### Option 3: Install the Persona Builder Skill (`create-persona-bot`)
 
 This repository ships a reusable skill at [`skills/create-persona-bot/SKILL.md`](skills/create-persona-bot/SKILL.md) that encodes our end-to-end blueprint creation workflow (both a 30-minute Fast Trial mode and a 6-step High-Fidelity Benchmark pipeline with holdout blind evals).
 
-Install it with the Skills CLI once you have the repository URL or local clone:
+Install it via the Skills CLI:
 
 ```bash
-npx skills add <owner>/orca-bots --skill create-persona-bot
+npx skills add Adonis0123/orca-bots --skill create-persona-bot
 # Or from a local clone:
 npx skills add ./path/to/orca-bots --skill create-persona-bot
+```
+
+Or paste this into your AI agent:
+
+```text
+Install the `create-persona-bot` skill from https://github.com/Adonis0123/orca-bots (`skills/create-persona-bot`) into my local skills directory (via `npx skills add Adonis0123/orca-bots --skill create-persona-bot` if available, or by copying `skills/create-persona-bot` from a temporary clone), then confirm `SKILL.md` and its `templates/` files are readable.
 ```
 
 ---
