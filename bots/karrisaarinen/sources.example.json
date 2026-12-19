@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "bot": "karrisaarinen",
+  "displayName": "Karri Saarinen (@karrisaarinen)",
+  "github": {
+    "user": "ksaa",
+    "watchRepos": [],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump ",
+      "Version Packages"
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Karri Saarinen",
+      "karrisaarinen",
+      "karrisaarinen.com",
+      "Linear",
+      "Linear Method"
+    ],
+    "mustMatchAny": [
+      "karri saarinen",
+      "karrisaarinen",
+      "karrisaarinen.com",
+      "enra",
+      "linear.app",
+      "linear method",
+      "linear workbench",
+      "linear reviews"
+    ],
+    "mustMatchDomains": [
+      "karrisaarinen.com",
+      "linear.app",
+      "x.com/karrisaarinen",
+      "twitter.com/karrisaarinen"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "Karri Saarinen",
+      "url": "https://karrisaarinen.com/rss.xml"
+    },
+    {
+      "name": "Linear Blog",
+      "url": "https://linear.app/rss/now.xml"
+    },
+    {
+      "name": "Linear Changelog",
+      "url": "https://linear.app/rss/changelog.xml"
+    }
+  ],
+  "x": {
+    "handle": "karrisaarinen"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "forbidEmoji": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "Product design craft, scoping trade-offs, periodic design resets, Linear architectural launches, AI workbench boundaries, and substantive founder debates only",
+      "include": [
+        "Long-form essays on karrisaarinen.com covering product taste, scoping trade-offs, design resets, startup craft, or AI workflow boundaries",
+        "Major Linear architectural or product launches (Workbench, Reviews, Documents, Signals, Linear Code, or Linear Method updates)",
+        "Public stance shifts, candid boundary admissions, or substantive Hacker News (including enra) and X debates on product and design craft"
+      ],
+      "exclude": [
+        "Short casual replies ('thanks!', 'ofc :D'), WoW/gaming banter, or personal small talk",
+        "Pure reposts without original commentary, engagement bait, or generic event reminders",
+        "Minor changelog bumps, routine bugfix notes, or cosmetic maintenance announcements"
+      ]
+    }
+  }
+}

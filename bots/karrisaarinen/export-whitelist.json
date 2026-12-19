@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    "SOUL.md",
+    "memory/public-facts.md",
+    "memory/casebook.md",
+    "memory/voice.md",
+    "memory/genealogy-timeline.md"
+  ]
+}

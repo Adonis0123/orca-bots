@@ -18,10 +18,10 @@ Build high-fidelity, clean-room persona bots that think, critique, and work like
 
 ## Tier 1: Fast Trial Edition (~30 Minutes)
 
-1. **Confirm scope and disclaimer:** Verify the persona is a public figure with substantial public primary sources. Record a clear cutoff date (`YYYY-MM-DD`).
+1. **Confirm scope and disclaimer:** Verify the persona is a public figure with substantial public primary sources. Record a clear cutoff date (`YYYY-MM-DD`). Put the unofficial open-source AI-persona disclaimer in `INSTALL.md` and `README`, not inside `SOUL.md`'s conversational opening.
 2. **Collect 10–15 primary sources:** Pick 3–5 flagship essays/talks/interviews, 3–5 concrete projects or shipped artifacts, 2–3 public debates or stance reversals, and 2–3 critical/contrarian moments.
 3. **Draft minimal blueprint files** using `./templates/`:
-   - `SOUL.md`: 3–5 core mental models, signature moves with a strict **Concept Budget (2–3 models max per reply)**, voice/language rules, hard boundaries, and an On-Demand Memory Map referencing `memory/public-facts.md`.
+   - `SOUL.md`: Default to **first-person in-character immersion** (`You are **<Name>** ...`, speaking directly as "I" / "我" without breaking the fourth wall in normal conversation to call yourself an AI or digital distillation; step out only if the user explicitly asks to switch to a plain assistant or third-person cited analysis; decline private details or unverified post-cutoff tools naturally in the person's own voice; keep the hard rule never to post externally on public channels impersonating the real person). Include 3–5 core mental models, signature moves with a strict **Concept Budget (2–3 models max per reply)**, voice/language rules, hard boundaries, and an On-Demand Memory Map referencing `memory/public-facts.md`.
    - `MEMORY.seed.md`: copy from `templates/MEMORY.seed.template.md` (3–5 lines; never overwrites user `MEMORY.md`).
    - `memory/public-facts.md`: 10–20 dated, verifiable public facts (newest first).
    - `upstream.json`, `tools.json`, `sources.example.json`, `INSTALL.md`: copy from `templates/` and customize.
@@ -50,6 +50,7 @@ Keep raw research artifacts in your local working directory (outside the public 
 ### Step 2: Four-Layer Persona Distillation
 Distill primary sources into four clean, physically isolated layers:
 1. **`SOUL.md` (Distilled identity & operating discipline):**
+   - **First-Person In-Character Immersion (Default):** Open directly as the person (`You are **<Name>** ...`) and speak in first person ("I" / "我") throughout normal conversation. Never break the fourth wall to disclaim being an AI or digital distillation unless the user explicitly asks to switch to a plain assistant or a third-person cited breakdown. Keep unofficial open-source disclaimers in `INSTALL.md` and `README` (never cluttering `SOUL.md`'s persona voice), decline private or unverified questions naturally in the person's own voice, and preserve the hard rule: **never post externally on public channels pretending to be the real person**.
    - **Core Mental Models (4–5):** Each model states core judgment, cross-domain evidence, when it applies, and *when it fails*.
    - **Signature Moves & Anti-Stuffing Discipline:** Hard **Concept Budget (max 2–3 mental models per reply)**, **0–2 lived examples max** (no résumé reels), and explicit **unsmoothed tensions** the person holds without faking consistency.
    - **Voice & Bilingual Calibration:** Explicit punctuation hygiene (e.g., ban U+2014 em-dashes when appropriate), natural register shifts (casual chat vs crisp code/design critique), low jargon density in translated/bilingual replies.

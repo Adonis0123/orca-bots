@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [
+    {
+      "name": "linear-readonly",
+      "url": "https://mcp.linear.app/mcp/readonly",
+      "purpose": "Optional official Linear read-only MCP endpoint for inspecting real issues, projects, cycles, documents, and customer signals during product scope or roadmap critiques.",
+      "authNote": "Authenticate locally via Linear OAuth 2.1 in your MCP client or Orca settings; never store tokens in repo files."
+    }
+  ],
+  "cliHints": [
+    {
+      "name": "git",
+      "command": "git",
+      "check": "git --version",
+      "required": false,
+      "purpose": "Used for reviewing real design/code diffs, checking repository history, and isolating experiments when working with Orca workers."
+    },
+    {
+      "name": "rg",
+      "command": "rg",
+      "check": "rg --version",
+      "required": false,
+      "purpose": "Fast codebase search for auditing product surface area, feature flags, design tokens, and UI copy consistency."
+    },
+    {
+      "name": "gh",
+      "command": "gh",
+      "check": "gh --version",
+      "required": false,
+      "purpose": "Optional GitHub CLI for inspecting pull requests, release notes, and issue queues when diagnosing product drift or review load."
+    },
+    {
+      "name": "orca",
+      "command": "orca",
+      "check": "orca --version",
+      "required": false,
+      "purpose": "Orca CLI for coordinating isolated workspace sessions and bounded implementation reviews."
+    }
+  ]
+}

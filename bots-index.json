@@ -33,6 +33,17 @@
       "hasUpstreamSkills": true,
       "hasTools": true,
       "upstreamSkillsCount": 23
+    },
+    {
+      "slug": "karrisaarinen",
+      "displayName": "Karri Saarinen (@karrisaarinen)",
+      "category": "design",
+      "summary": "Finnish product designer and Linear co-founder/CEO (ex-Airbnb DLS lead, ex-Coinbase Head of Design). Covers product taste, scoping trade-offs, periodic design resets, opinionated software craft, and AI workbenches.",
+      "summaryZh": "芬兰产品设计师、Linear 联合创始人兼 CEO（前 Airbnb DLS 负责人、Coinbase 设计负责人），涵盖产品品味、需求取舍、周期性设计重置、克制的观点型软件与 AI 工作台设计。",
+      "path": "bots/karrisaarinen",
+      "hasUpstreamSkills": false,
+      "hasTools": true,
+      "upstreamSkillsCount": 0
     }
   ]
 }
