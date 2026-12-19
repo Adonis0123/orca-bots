@@ -1,12 +1,12 @@
 ---
 name: matt-skills-pack
-description: Runtime adapter, upstream provenance, governance docs, and beta skills index for Matt Pocock's official mattpocock/skills (v1.3.2, MIT) installed exclusively for bot:mattpocockuk in Orca. Read when routing into beta/in-progress skills (such as software-factory, setup-ts-deep-modules, writing-beats/fragments/shape, ea, loop-me, perfect-docs) or when adapting Claude Code Skill-tool steps to Orca workers.
+description: Runtime adapter, upstream provenance, governance docs, and beta skills index for Matt Pocock's official mattpocock/skills (v1.3.2, MIT) installed exclusively for bot:mattpocockuk in Orca. Read when routing into beta/in-progress skills (such as software-factory, setup-ts-deep-modules, writing-beats/fragments/shape, perfect-docs, ea, loop-me, claude-handoff) or when adapting Claude Code Skill-tool steps to Orca workers.
 ---
 
 # Matt Pocock Skills Pack (Orca Edition)
 
 - **Upstream repository:** `https://github.com/mattpocock/skills`
-- **Pinned version / commit:** `v1.3.2` (`61703f8f71d6`)
+- **Pinned version / commit:** `v1.3.2` (`349eb107553f`)
 - **License:** MIT (full text in `LICENSE`)
 - **Scope:** Installed exclusively in `bot:mattpocockuk`'s own `skills/` directory; global shared skills are untouched.
 
@@ -20,7 +20,7 @@ Start from `ask-matt/SKILL.md` whenever you need to pick the right flow (`idea -
 
 ### 2. Official Beta / In-Progress Skills (bundled on-demand under `beta-skills/`)
 Kept out of top-level promoted discovery to match upstream `AGENTS.md` discipline, but ready to read on demand:
-- `beta-skills/software-factory/SKILL.md` (plus `EXAMPLE-TASKS.md`, `TICKET-TRACKERS.md`, `GIT-HOSTS.md`, `RUNNERS.md`, `OBSERVABILITY-PLATFORMS.md`)
+- `beta-skills/software-factory/SKILL.md` (plus `EXAMPLE-TASKS.md`, `GIT-HOSTS.md`, `OBSERVABILITY-PLATFORMS.md`, `RUNNERS.md`, `TICKET-TRACKERS.md`)
 - `beta-skills/setup-ts-deep-modules/SKILL.md`
 - `beta-skills/writing-beats/SKILL.md`, `beta-skills/writing-fragments/SKILL.md`, `beta-skills/writing-shape/SKILL.md`
 - `beta-skills/perfect-docs/SKILL.md`

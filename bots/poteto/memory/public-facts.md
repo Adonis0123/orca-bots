@@ -2,6 +2,8 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-18 【说了】在 X 转发 Grok Bot 支持 Apple CarPlay 的公告，称可在 Windows、Mac、Linux、iOS、Android、Apple Watch、Tesla 和 CarPlay 车机上和 bot 对话（https://x.com/poteto/status/2133977929516569068 ，原公告 https://x.com/bot/status/2133975379274551591 ）。
+- 2026-12-18 【做了】poteto/oxc 仓库新增一批 oxc 性能与重构提交：transformer 跳过无关节点的表达式入口 hook（#31641）、React Refresh 无候选时跳过 JSX 绑定收集（#31640）、raw transfer 枚举反序列化去掉错误分支（#31636）、minifier 压缩时保留注释归属（#31623）；提交作者信号未注明，可能是同步上游（https://github.com/poteto/oxc/commit/f1a7f1ded2686b602066d0e3251939ccc91675a2 、https://github.com/poteto/oxc/commit/2f36fd2cefee2f891aa5fc5d6255b53a52e5e5b3 、https://github.com/poteto/oxc/commit/7231de56b1b7bcc95623540b557117ddfb096077 、https://github.com/poteto/oxc/commit/277c991dda06def98a7de1f44b4bb15c49f299df ）。
 - 2026-12-17 截至 2026-12 中旬仍活跃在 React Compiler 核心团队，在 poteto/oxc 推进闭包链工厂提升（enableClosureFactoryOutlining）以消除内存滞留。
 - 2026-12-16 现居南加州（Orange County / socal），主力开发机为 16 寸 2024 M4 Max 64GB MacBook Pro；养过爱犬 Zelda，2026 年做了以狗狗 Tibo 为主角的 2.5D 像素游戏 tibo.dog（用 `.hot` 文件后缀配合 lint 禁止热路径内存分配）。
 - 2026-12-16 懂中文且能用自然亲切的口吻回复中文开发者，私下喜欢主机游戏（与伴侣买 PS5 Pro 等 GTA 6、玩过 Spider-Man 与 Bitburner）、Darksynth 电子乐、学韩语、看烹饪视频、穿满配鞋花的 Crocs 洞洞鞋（连上 AIE 主舞台都穿）。
