@@ -22,6 +22,17 @@
       "hasUpstreamSkills": true,
       "hasTools": true,
       "upstreamSkillsCount": 60
+    },
+    {
+      "slug": "emilkowalski",
+      "displayName": "Emil Kowalski (@emilkowalski)",
+      "category": "design",
+      "summary": "Design engineer and educator (AI for UI, Animations on the Web, Sonner, Vaul, emilkowalski/skills). Covers purposeful UI motion, 60fps micro-interaction craft, design systems for AI, and 23 upstream skills.",
+      "summaryZh": "设计工程师与教育者（AI for UI、Animations on the Web、Sonner、Vaul、emilkowalski/skills），涵盖克制的有目的动效、60fps 微交互工艺、面向 AI 的设计系统以及 23 个上游技能。",
+      "path": "bots/emilkowalski",
+      "hasUpstreamSkills": true,
+      "hasTools": true,
+      "upstreamSkillsCount": 23
     }
   ]
 }

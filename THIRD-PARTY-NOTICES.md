@@ -24,6 +24,15 @@ External upstream skill packages are **not vendored** inside `orca-bots`. Instea
 - **License:** MIT License
 - **Attribution:** All `pstack` skills, playbooks, atomic principles, and agent personas remain the work of Lauren Tan and contributors under the MIT License. `bots/poteto/skills/pstack/SKILL.md` and the declarative Orca runtime notes in `bots/poteto/upstream.json` are independent thin adapters for Orca.
 
+### 3. `emilkowalski/skills`
+
+- **Repository:** `https://github.com/emilkowalski/skills`
+- **Referenced by:** `bots/emilkowalski/upstream.json`
+- **Pinned Version / Commit:** `v1.0.0` (`82d613b20ae1ef6e8c1951232d8f8edabf784f95`)
+- **Copyright:** Copyright (c) 2026 Emil Kowalski
+- **License:** MIT License
+- **Attribution:** All 23 skills, 10 companion reference docs, root UI/performance cheatsheets, and upstream README remain the work of Emil Kowalski and contributors under the MIT License. `bots/emilkowalski/skills/emil-skills-pack/SKILL.md` is an independent thin runtime adapter for Orca.
+
 ## Portraits & Trademarks
 
 - No portrait photographs or likeness images of real individuals are stored or redistributed in this repository. Users may configure their own local avatar inside Orca.

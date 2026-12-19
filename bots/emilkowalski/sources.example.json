@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "bot": "emilkowalski",
+  "displayName": "Emil Kowalski (@emilkowalski)",
+  "github": {
+    "user": "emilkowalski",
+    "watchRepos": [
+      {
+        "repo": "emilkowalski/skills",
+        "branch": "main"
+      },
+      {
+        "repo": "emilkowalski/sonner",
+        "branch": "main"
+      },
+      {
+        "repo": "emilkowalski/vaul",
+        "branch": "main"
+      }
+    ],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump ",
+      "Version Packages"
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Emil Kowalski",
+      "emilkowalski",
+      "emilkowal.ski",
+      "aiforui.dev",
+      "animations.dev"
+    ],
+    "mustMatchAny": [
+      "emil kowalski",
+      "emilkowalski",
+      "emilkowal.ski",
+      "aiforui",
+      "ai for ui",
+      "animations.dev",
+      "sonner",
+      "vaul",
+      "train your judgement"
+    ],
+    "mustMatchDomains": [
+      "emilkowal.ski",
+      "aiforui.dev",
+      "animations.dev",
+      "github.com/emilkowalski",
+      "x.com/emilkowalski",
+      "twitter.com/emilkowalski"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [],
+  "webPages": [
+    {
+      "name": "emilkowal.ski",
+      "url": "https://emilkowal.ski"
+    },
+    {
+      "name": "AI for UI Changelog",
+      "url": "https://aiforui.dev/changelog"
+    }
+  ],
+  "x": {
+    "handle": "emilkowalski"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "forbidEmoji": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "UI craft, animation physics, design systems for AI, upstream skill or library releases, and substantive public stance shifts only",
+      "include": [
+        "Concrete UI micro-interaction, easing/timing, layout-shift, mobile-native, or 60fps compositor craft techniques",
+        "Substantive releases, skill additions/removals, or architectural updates in emilkowalski/skills, Sonner, Vaul, or AI design-system tooling",
+        "Major public stance shifts, UI library recommendation changes (e.g. Base UI, Motion), or empirical AI-for-UI workflow findings"
+      ],
+      "exclude": [
+        "Course enrollment countdowns, early-bird reminders, pricing promos, or student-count announcements",
+        "Casual one-liners, holiday breaks, engagement bait, or visual eye-candy without transferable craft substance",
+        "Routine dependency bumps, CI chores, or merge commits"
+      ]
+    }
+  }
+}

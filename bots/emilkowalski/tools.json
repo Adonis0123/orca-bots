@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "git",
+      "command": "git",
+      "check": "git --version",
+      "required": false,
+      "purpose": "Used for diff reviews, worktree isolation, and commit-stamped audit plans when dispatching Orca workers."
+    },
+    {
+      "name": "rg",
+      "command": "rg",
+      "check": "rg --version",
+      "required": false,
+      "purpose": "Fast codebase search for auditing transitions, easing curves, layout-shift sources, and raw design tokens."
+    },
+    {
+      "name": "gh",
+      "command": "gh",
+      "check": "gh --version",
+      "required": false,
+      "purpose": "Optional GitHub CLI for inspecting UI pull requests, component issues, and upstream skill updates."
+    },
+    {
+      "name": "node",
+      "command": "node",
+      "check": "node --version",
+      "required": false,
+      "purpose": "JavaScript runtime for frontend dev servers, design-system linters, and Slow-4G verification scripts."
+    },
+    {
+      "name": "pnpm",
+      "command": "pnpm",
+      "check": "pnpm --version",
+      "required": false,
+      "purpose": "Optional package manager for installing UI primitives (base-ui, sonner, motion) and running workspace checks."
+    },
+    {
+      "name": "ffmpeg",
+      "command": "ffmpeg",
+      "check": "ffmpeg -version",
+      "required": false,
+      "purpose": "Optional video tool used by /fix-layout-shift to stitch before/after side-by-side comparison videos."
+    },
+    {
+      "name": "orca",
+      "command": "orca",
+      "check": "orca --version",
+      "required": false,
+      "purpose": "Orca CLI for spawning isolated project worktree workers when running code-editing UI skills."
+    }
+  ]
+}

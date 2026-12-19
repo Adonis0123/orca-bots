@@ -1,0 +1,40 @@
+[
+  {
+    "id": "emil-skills-pack",
+    "repo": "emilkowalski/skills",
+    "branch": "main",
+    "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "version": "1.0.0",
+    "license": "MIT",
+    "fetchMode": "tarball",
+    "subpath": "",
+    "installMapping": {
+      "mode": "generic",
+      "skillsDir": "skills",
+      "renameSkills": {},
+      "extraFiles": [
+        {
+          "src": "LICENSE",
+          "dst": "skills/emil-skills-pack/LICENSE"
+        },
+        {
+          "src": "README.md",
+          "dst": "skills/emil-skills-pack/UPSTREAM-README.md"
+        },
+        {
+          "src": "ui-cheatsheet.md",
+          "dst": "skills/emil-skills-pack/ui-cheatsheet.md"
+        },
+        {
+          "src": "performance-cheatsheet.md",
+          "dst": "skills/emil-skills-pack/performance-cheatsheet.md"
+        }
+      ],
+      "extraDirs": [],
+      "preserveFiles": [
+        "skills/emil-skills-pack/SKILL.md"
+      ],
+      "patches": []
+    }
+  }
+]

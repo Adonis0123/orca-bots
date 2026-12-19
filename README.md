@@ -20,8 +20,9 @@ Blueprints are indexed in `bots-index.json` across extensible domains (`engineer
 | --- | --- | --- | ---: | :---: | --- |
 | [`mattpocockuk`](bots/mattpocockuk/) | Matt Pocock (`@mattpocockuk`) | `engineering` | 36 (27 promoted + 9 beta) | Yes | TypeScript & AI coding educator; Software Factory brakes, deep grey-box modules, and `mattpocock/skills` v1.3.2 |
 | [`poteto`](bots/poteto/) | Lauren Tan (`@poteto`) | `engineering` | 60 (17 slash + 24 principles + 19 bundle) | Yes | Principal Engineer; inverted-pyramid determinism, codebase gardening, and `cursor/plugins/pstack` v0.15.51 |
+| [`emilkowalski`](bots/emilkowalski/) | Emil Kowalski (`@emilkowalski`) | `design` | 23 (23 skills + 10 companion docs) | Yes | Design engineer & educator (`aiforui.dev`, `animations.dev`, Sonner, Vaul); purposeful UI motion, 60fps craft, and `emilkowalski/skills` v1.0.0 |
 
-Future blueprints in `design` (e.g., UI/interaction craft leaders) and `founders` (e.g., first-principles founders such as Elon Musk) plug into the exact same directory layout and installer contract.
+Additional blueprints across `engineering`, `design`, and `founders` (e.g., first-principles founders such as Elon Musk) plug into the exact same directory layout and installer contract.
 
 ---
 
@@ -43,14 +44,14 @@ Orca registers bots through its UI or an accepted offer card. Writing files dire
 
 Create the empty bot first using whichever path fits your current session:
 
-1. **In Orca UI (recommended, works from any session):** Click `+` (**New bot or group -> New bot**) in the Bots sidebar, enter the slug as the name (e.g. `mattpocockuk` or `poteto`), leave the identity/purpose box blank, pick your target computer (local or WSL) and agent/model, then click **Create**.
+1. **In Orca UI (recommended, works from any session):** Click `+` (**New bot or group -> New bot**) in the Bots sidebar, enter the slug as the name (e.g. `mattpocockuk`, `poteto`, or `emilkowalski`), leave the identity/purpose box blank, pick your target computer (local or WSL) and agent/model, then click **Create**.
 2. **Inside an existing bot chat only:** Run `orca bot create --offer --name <slug> --purpose "..."` and accept the creation card. Note that `orca bot create --offer` fails with `Run this from a bot's chat` in a regular workspace chat or terminal, and Orca has no silent CLI command to create bots.
 
 When you create a blank bot in Orca UI (identity left empty), `scripts/install.py` automatically detects Orca's untouched starter `SOUL.md` and `MEMORY.md` on first install and replaces them cleanly without `--force-switch-slug` (while leaving `bot.json`, `AGENTS.md`, and `CLAUDE.md` untouched). If you filled in a custom identity/purpose or edited `SOUL.md`, `install.py` protects it: pass `--force-switch-slug`, review `SOUL.upstream.md`, and if you replace `SOUL.md` with `SOUL.upstream.md`, re-run once with `--skip-upstream` so `.orca-bots-install.json` records its SHA-256 for future upgrades.
 
 ### Option 1: Let Your AI Agent Install It (Recommended)
 
-Copy and paste this prompt into Orca, Claude Code, Codex, Grok, Antigravity, or Cursor (replace `mattpocockuk` with `poteto` or another slug from `bots-index.json`):
+Copy and paste this prompt into Orca, Claude Code, Codex, Grok, Antigravity, or Cursor (replace `mattpocockuk` with `poteto`, `emilkowalski`, or another slug from `bots-index.json`):
 
 ```text
 Install or safely upgrade the `mattpocockuk` persona bot from https://github.com/Adonis0123/orca-bots:
@@ -62,7 +63,7 @@ Install or safely upgrade the `mattpocockuk` persona bot from https://github.com
 6. (Optional) If I also ask to set the bot's avatar to their current X profile picture, read `x.handle` from `bots/mattpocockuk/sources.example.json`, fetch the latest avatar locally to a temp file, upload it via Orca's Edit bot avatar -> Upload flow (never commit images into `orca-bots`), and delete the temp file afterward.
 ```
 
-Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md) and [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md).
+Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md), [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md), and [`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md).
 
 ### Option 2: Zero-Dependency Python 3 Installer (Manual CLI)
 
@@ -81,6 +82,7 @@ python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --d
 # Install (or safely upgrade) a persona + its SHA-pinned upstream skills
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk
 python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
+python3 scripts/install.py emilkowalski --bot-home ~/.orca/bots/emilkowalski
 
 # Install persona files only (skip downloading external upstream skills)
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
