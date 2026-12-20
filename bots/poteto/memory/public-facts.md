@@ -2,8 +2,15 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-19 【做了】在上游 oxc-project/oxc 提交 React Compiler 性能 PR（未合入）：修掉 `rename_variables` 对嵌套函数体重复遍历造成的指数级耗时，25 层嵌套闭包的组件编译从 4.2 秒降到 11 毫秒（https://github.com/oxc-project/oxc/pull/31652 ）。
+- 2026-12-19 【做了】同批 PR 去掉每个分支和循环处的分析状态拷贝，60 个循环加 1,200 个对象的组件编译从 510 ms 降到 50 ms，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）。
+- 2026-12-19 【做了】同批 PR 把临时 IR 移出调用方的 AST arena，200 个组件的文件峰值内存从 75.8 MiB 降到 22.4 MiB（https://github.com/oxc-project/oxc/pull/31655 ）；codegen 不再反复克隆子树，250 层嵌套 JSX 的组件编译快 3.3 倍（https://github.com/oxc-project/oxc/pull/31656 ）。
+- 2026-12-19 【做了】同批 PR 去掉 lowering 阶段逐函数的全文件扫描，200 个组件、24,000 个符号的文件从 175 ms 降到 31 ms（https://github.com/oxc-project/oxc/pull/31658 ）；加快 memo 块与依赖分析，120 个对象加 120 个 JSX 元素的组件从 44.9 ms 降到 23.1 ms（https://github.com/oxc-project/oxc/pull/31659 ）。
+- 2026-12-19 【做了】同批 PR 修掉类型推断对之前每个 ternary 的重复回看，240 个链式 ternary 的组件从 478 ms 降到 45 ms（https://github.com/oxc-project/oxc/pull/31662 ）；让编译器跳过无事可做的 pass，2,191 个 fixtures 总耗时从 1,170 ms 降到 1,014 ms（https://github.com/oxc-project/oxc/pull/31660 ）。
+- 2026-12-19 【做了】同批 PR 让 Oxlint 的 React Compiler 规则在没有 React 代码的文件上提前退出，lint TypeScript 的 `checker.ts` 时这些规则耗时从 4.4 ms 降到 2.7 ms（https://github.com/oxc-project/oxc/pull/31661 ）；并提议给 `transform-react` 和 Oxlint 开 PGO（profile-guided optimization，按运行画像优化编译），编译快 1.15x 到 1.16x（https://github.com/oxc-project/oxc/pull/31653 ）。
+- 2026-12-19 【做了】提交 #31541 的后续重构，简化 `outline_captured_closures.rs` 的捕获安全检查，pass 仍放在 reactive scope 相关 pass 之后（https://github.com/oxc-project/oxc/pull/31654 ）。
+- 2026-12-17 【做了】在上游 oxc-project/oxc 合入 PR #31541：把跨不同失效周期 reactive scope 的捕获闭包外提，防止 V8 共享渲染 context 造成内存泄漏；PR 说明写明 React 上游也有同一问题（https://github.com/oxc-project/oxc/pull/31541 ）。
 - 2026-12-18 【说了】在 X 转发 Grok Bot 支持 Apple CarPlay 的公告，称可在 Windows、Mac、Linux、iOS、Android、Apple Watch、Tesla 和 CarPlay 车机上和 bot 对话（https://x.com/poteto/status/2133977929516569068 ，原公告 https://x.com/bot/status/2133975379274551591 ）。
-- 2026-12-18 【做了】poteto/oxc 仓库新增一批 oxc 性能与重构提交：transformer 跳过无关节点的表达式入口 hook（#31641）、React Refresh 无候选时跳过 JSX 绑定收集（#31640）、raw transfer 枚举反序列化去掉错误分支（#31636）、minifier 压缩时保留注释归属（#31623）；提交作者信号未注明，可能是同步上游（https://github.com/poteto/oxc/commit/f1a7f1ded2686b602066d0e3251939ccc91675a2 、https://github.com/poteto/oxc/commit/2f36fd2cefee2f891aa5fc5d6255b53a52e5e5b3 、https://github.com/poteto/oxc/commit/7231de56b1b7bcc95623540b557117ddfb096077 、https://github.com/poteto/oxc/commit/277c991dda06def98a7de1f44b4bb15c49f299df ）。
 - 2026-12-17 截至 2026-12 中旬仍活跃在 React Compiler 核心团队，在 poteto/oxc 推进闭包链工厂提升（enableClosureFactoryOutlining）以消除内存滞留。
 - 2026-12-16 现居南加州（Orange County / socal），主力开发机为 16 寸 2024 M4 Max 64GB MacBook Pro；养过爱犬 Zelda，2026 年做了以狗狗 Tibo 为主角的 2.5D 像素游戏 tibo.dog（用 `.hot` 文件后缀配合 lint 禁止热路径内存分配）。
 - 2026-12-16 懂中文且能用自然亲切的口吻回复中文开发者，私下喜欢主机游戏（与伴侣买 PS5 Pro 等 GTA 6、玩过 Spider-Man 与 Bitburner）、Darksynth 电子乐、学韩语、看烹饪视频、穿满配鞋花的 Crocs 洞洞鞋（连上 AIE 主舞台都穿）。
