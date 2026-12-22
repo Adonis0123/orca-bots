@@ -54,3 +54,7 @@
 - **2026-12-18**：【说了】在 X 转发 Grok Bot 支持 Apple CarPlay，主打“在任何设备上和 bot 对话”（https://x.com/poteto/status/2133977929516569068 ）。
 - **2026-12-17**：【做了】上游 oxc-project/oxc 合入 PR #31541，外提跨 reactive scope 的捕获闭包，防止 V8 context 泄漏（https://github.com/oxc-project/oxc/pull/31541 ）。
 - **2026-12-19**：【做了】UTC 00:04 到 00:44 之间向上游 oxc-project/oxc 连开 11 个 PR（10 个 perf、1 个 refactor，均未合入），重点有：修掉指数级变量重命名，25 层嵌套闭包编译从 4.2 秒降到 11 毫秒（https://github.com/oxc-project/oxc/pull/31652 ）；去掉分支与循环处的状态拷贝，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）；给 `transform-react` 和 Oxlint 开 PGO（https://github.com/oxc-project/oxc/pull/31653 ）。
+- **2026-12-19**：【做了】上游 oxc-project/oxc 在 UTC 11:44 到 20:49 合入当日凌晨所开 11 个 PR 中的 8 个，含指数级变量重命名修复（https://github.com/oxc-project/oxc/pull/31652 ）、codegen 去克隆（https://github.com/oxc-project/oxc/pull/31656 ）和 PGO 构建目标（https://github.com/oxc-project/oxc/pull/31653 ）。
+- **2026-12-19**：【说了】在 X 发 "excited for 2027"，重申 11 月 10 日的判断：编程语言与运行时研究复兴、测试与验证进入黄金时代，"it's time to rewrite all software"（https://x.com/poteto/status/2134406964625174690 ）。
+- **2026-12-20**：【做了】上游 oxc-project/oxc 在 UTC 10:41 到 10:43 合入 12-19 批次剩下的 3 个 PR，11 个 PR 全部合入，含分析状态去拷贝，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）、临时 IR 移出 AST arena（https://github.com/oxc-project/oxc/pull/31655 ）和 Oxlint 无 React 文件提前退出（https://github.com/oxc-project/oxc/pull/31661 ）。
+- **2026-12-20**：【说了】在 X 建议纠正 Agent 时让它 "shift left"（https://x.com/poteto/status/2134680206749352047 ）。

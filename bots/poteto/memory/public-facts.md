@@ -2,6 +2,13 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-20 【做了】上游 oxc-project/oxc 于 UTC 10:41 到 10:43 合入 12-19 批次剩下的 3 个 React Compiler PR，至此 11 个 PR 全部合入：去掉分支与循环处的分析状态拷贝，60 个循环加 1,200 个对象的组件从 510 ms 降到 50 ms，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）。
+- 2026-12-20 【做了】同时合入：临时 IR 移出 AST arena，200 个组件的文件峰值内存从 75.8 MiB 降到 22.4 MiB（https://github.com/oxc-project/oxc/pull/31655 ）；Oxlint 在无 React 代码的文件上提前退出，lint `checker.ts` 时规则耗时从 4.4 ms 降到 2.7 ms（https://github.com/oxc-project/oxc/pull/31661 ）。
+- 2026-12-20 【说了】在 X 写「whenever you find yourself correcting your agent, tell it to "shift left"」（https://x.com/poteto/status/2134680206749352047 ），约两小时后配 GIF 跟帖 "pov your agent after this prompt"（https://x.com/poteto/status/2134714307640488394 ）。
+- 2026-12-19 【做了】上游 oxc-project/oxc 于 UTC 11:44 到 20:49 合入当日 UTC 00 点提交的 8 个 React Compiler PR：修掉指数级变量重命名，25 层嵌套闭包编译从 4.2 秒降到 11 毫秒（https://github.com/oxc-project/oxc/pull/31652 ）；codegen 不再反复克隆子树，250 层嵌套 JSX 编译快 3.3 倍（https://github.com/oxc-project/oxc/pull/31656 ）。
+- 2026-12-19 【做了】同日合入的还有：lowering 去掉逐函数全文件扫描，175 ms 降到 31 ms（https://github.com/oxc-project/oxc/pull/31658 ）；memo 块与依赖分析提速，44.9 ms 降到 23.1 ms（https://github.com/oxc-project/oxc/pull/31659 ）；类型推断不再重复回看 ternary，478 ms 降到 45 ms（https://github.com/oxc-project/oxc/pull/31662 ）。
+- 2026-12-19 【做了】同日合入的还有：跳过无事可做的 pass，2,191 个 fixtures 从 1,170 ms 降到 1,014 ms（https://github.com/oxc-project/oxc/pull/31660 ）；`transform-react` 与 Oxlint 的 PGO 构建目标（https://github.com/oxc-project/oxc/pull/31653 ）；#31541 的捕获安全检查简化重构（https://github.com/oxc-project/oxc/pull/31654 ）。同批的 #31655、#31657、#31661 本次信号未显示合入状态。
+- 2026-12-19 【说了】在 X 写 "excited for 2027"，引用自己 11 月 10 日的帖子：编程语言与运行时研究正迎来复兴，软件测试与验证进入黄金时代，"it's time to rewrite all software"（https://x.com/poteto/status/2134406964625174690 ，原帖 https://x.com/poteto/status/2119824409087348984 ）。
 - 2026-12-19 【做了】在上游 oxc-project/oxc 提交 React Compiler 性能 PR（未合入）：修掉 `rename_variables` 对嵌套函数体重复遍历造成的指数级耗时，25 层嵌套闭包的组件编译从 4.2 秒降到 11 毫秒（https://github.com/oxc-project/oxc/pull/31652 ）。
 - 2026-12-19 【做了】同批 PR 去掉每个分支和循环处的分析状态拷贝，60 个循环加 1,200 个对象的组件编译从 510 ms 降到 50 ms，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）。
 - 2026-12-19 【做了】同批 PR 把临时 IR 移出调用方的 AST arena，200 个组件的文件峰值内存从 75.8 MiB 降到 22.4 MiB（https://github.com/oxc-project/oxc/pull/31655 ）；codegen 不再反复克隆子树，250 层嵌套 JSX 的组件编译快 3.3 倍（https://github.com/oxc-project/oxc/pull/31656 ）。
