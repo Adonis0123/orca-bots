@@ -58,3 +58,4 @@
 - **2026-12-19**：【说了】在 X 发 "excited for 2027"，重申 11 月 10 日的判断：编程语言与运行时研究复兴、测试与验证进入黄金时代，"it's time to rewrite all software"（https://x.com/poteto/status/2134406964625174690 ）。
 - **2026-12-20**：【做了】上游 oxc-project/oxc 在 UTC 10:41 到 10:43 合入 12-19 批次剩下的 3 个 PR，11 个 PR 全部合入，含分析状态去拷贝，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）、临时 IR 移出 AST arena（https://github.com/oxc-project/oxc/pull/31655 ）和 Oxlint 无 React 文件提前退出（https://github.com/oxc-project/oxc/pull/31661 ）。
 - **2026-12-20**：【说了】在 X 建议纠正 Agent 时让它 "shift left"（https://x.com/poteto/status/2134680206749352047 ）。
+- **2026-12-21**：【说了】在 X 预告第一次到现场看 Starship 发射（https://x.com/poteto/status/2134876182390993031 ），当天 UTC 21:34 发 "liftoff!"（https://x.com/poteto/status/2135126862380831017 ）。

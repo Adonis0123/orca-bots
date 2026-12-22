@@ -2,6 +2,8 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-21 【说了】在 X 预告 "going to see my first ever Starship launch tomorrow in person!"，计划第一次到现场看 Starship 发射（https://x.com/poteto/status/2134876182390993031 ）。
+- 2026-12-21 【说了】UTC 21:34 在 X 发 "liftoff!"，即前一条所说的 Starship 发射当天（https://x.com/poteto/status/2135126862380831017 ）。
 - 2026-12-20 【做了】上游 oxc-project/oxc 于 UTC 10:41 到 10:43 合入 12-19 批次剩下的 3 个 React Compiler PR，至此 11 个 PR 全部合入：去掉分支与循环处的分析状态拷贝，60 个循环加 1,200 个对象的组件从 510 ms 降到 50 ms，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）。
 - 2026-12-20 【做了】同时合入：临时 IR 移出 AST arena，200 个组件的文件峰值内存从 75.8 MiB 降到 22.4 MiB（https://github.com/oxc-project/oxc/pull/31655 ）；Oxlint 在无 React 代码的文件上提前退出，lint `checker.ts` 时规则耗时从 4.4 ms 降到 2.7 ms（https://github.com/oxc-project/oxc/pull/31661 ）。
 - 2026-12-20 【说了】在 X 写「whenever you find yourself correcting your agent, tell it to "shift left"」（https://x.com/poteto/status/2134680206749352047 ），约两小时后配 GIF 跟帖 "pov your agent after this prompt"（https://x.com/poteto/status/2134714307640488394 ）。
