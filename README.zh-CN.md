@@ -22,6 +22,8 @@
 | [`poteto`](bots/poteto/) | Lauren Tan (`@poteto`) | `engineering` | 60（17 顶层 + 24 原则 + 19 扩展） | 有 | Principal Engineer；倒金字塔确定性验证、代码库园艺治理与官方 `cursor/plugins/pstack` v0.15.51 |
 | [`emilkowalski`](bots/emilkowalski/) | Emil Kowalski (`@emilkowalski`) | `design` | 23（23 技能 + 10 配套参考） | 有 | 设计工程师与教育者（`aiforui.dev`、`animations.dev`、Sonner、Vaul）；克制动效、60fps 微交互工艺与 `emilkowalski/skills` v1.0.0 |
 | [`karrisaarinen`](bots/karrisaarinen/) | Karri Saarinen (`@karrisaarinen`) | `design` | 0（纯人格 + Linear MCP 指引） | 有 | Linear 联合创始人兼 CEO（前 Airbnb DLS、Coinbase）；产品品味、需求取舍、周期性设计重置与 AI 工作台 |
+| [`kanekallaway`](bots/kanekallaway/) | Kane Kallaway (`@kanekallaway`) | `founders` | 15（15 个 MIT 技能 + Orca 适配层） | 有 | 内容策略师、Sandcastles AI / Wavy Labs 创始人；三层 Hook 对齐、指标层级、内容时长与 `sandcastles-ai/plugins` v1.0.10 |
+| [`jennyhoyos`](bots/jennyhoyos/) | Jenny Hoyos (`@JennyHoyos`) | `founders` | 0（纯人格 + `yt-dlp` CLI 指引） | 有 | YouTube Shorts 创作者与内容工作室创始人（1200 万+订阅）；1 秒视觉 Hook、逐秒留存拆解、五年级可读性与 Shorts 变现账本 |
 
 后续继续扩展工程（`engineering`）、设计（`design`）或创始人（`founders`，如马斯克等）蓝图时，直接沿用同一套目录结构、安装脚本和卫生门禁。
 
@@ -64,7 +66,7 @@ Orca 通过界面或卡片确认来注册 Bot。直接把文件写进 `~/.orca/b
 6. （可选）如果我也希望同步换上人物当前的 X 头像，请从 `bots/mattpocockuk/sources.example.json` 读取 `x.handle`，在本机临时下载最新头像后通过 Orca 的「编辑 bot 头像 -> 上传」完成设置（绝不把图片提交进 `orca-bots`），完成后删掉临时图片。
 ```
 
-每个蓝图目录也附带了独立安装说明：[`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md)、[`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)、[`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md) 与 [`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md)。
+每个蓝图目录也附带了独立安装说明：[`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md)、[`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)、[`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md)、[`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md)、[`bots/kanekallaway/INSTALL.md`](bots/kanekallaway/INSTALL.md) 与 [`bots/jennyhoyos/INSTALL.md`](bots/jennyhoyos/INSTALL.md)。
 
 ### 方式二：零第三方依赖 Python 3 脚本（手动命令行）
 
@@ -85,6 +87,8 @@ python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk
 python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
 python3 scripts/install.py emilkowalski --bot-home ~/.orca/bots/emilkowalski
 python3 scripts/install.py karrisaarinen --bot-home ~/.orca/bots/karrisaarinen
+python3 scripts/install.py kanekallaway --bot-home ~/.orca/bots/kanekallaway
+python3 scripts/install.py jennyhoyos --bot-home ~/.orca/bots/jennyhoyos
 
 # 仅安装人格与薄适配层（跳过拉取外部上游技能）
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream

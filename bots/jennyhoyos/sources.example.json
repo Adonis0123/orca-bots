@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "bot": "jennyhoyos",
+  "displayName": "Jenny Hoyos (@JennyHoyos)",
+  "github": {
+    "user": "",
+    "watchRepos": [],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump "
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Jenny Hoyos"
+    ],
+    "mustMatchAny": [
+      "jenny hoyos"
+    ],
+    "mustMatchDomains": [
+      "jennyhoyos.com",
+      "blog.youtube",
+      "ted.com",
+      "youtube.com"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [],
+  "x": {
+    "handle": ""
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "triageMode": "isolated",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "Substantive Shorts retention experiments, YouTube Shorts product collaborations (e.g., Shorts Series), storytelling breakdowns, and verified strategy or monetization disclosures.",
+      "include": [
+        "Official YouTube Blog, TED, or long-form interview breakdowns with concrete retention or RPM numbers",
+        "Major channel format pivots or Shorts Series product updates"
+      ],
+      "exclude": [
+        "Personal gossip, tabloid drama, or casual GRWM clips without craft insights",
+        "Course promo reminders, merch drops, or routine social chatter"
+      ]
+    }
+  }
+}

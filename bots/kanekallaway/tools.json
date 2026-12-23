@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [
+    {
+      "name": "sandcastles",
+      "url": "https://mcp.sandcastles.ai/",
+      "required": false,
+      "purpose": "Optional Sandcastles AI remote MCP server for short-form outlier research, video analysis, and watchlist tracking (requires your own Sandcastles account OAuth)."
+    }
+  ],
+  "cliHints": [
+    {
+      "name": "gh",
+      "command": "gh",
+      "check": "gh --version",
+      "required": false,
+      "purpose": "Optional GitHub CLI for inspecting upstream sandcastles-ai/plugins releases."
+    }
+  ]
+}

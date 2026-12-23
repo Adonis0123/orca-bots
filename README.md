@@ -22,6 +22,8 @@ Blueprints are indexed in `bots-index.json` across extensible domains (`engineer
 | [`poteto`](bots/poteto/) | Lauren Tan (`@poteto`) | `engineering` | 60 (17 slash + 24 principles + 19 bundle) | Yes | Principal Engineer; inverted-pyramid determinism, codebase gardening, and `cursor/plugins/pstack` v0.15.51 |
 | [`emilkowalski`](bots/emilkowalski/) | Emil Kowalski (`@emilkowalski`) | `design` | 23 (23 skills + 10 companion docs) | Yes | Design engineer & educator (`aiforui.dev`, `animations.dev`, Sonner, Vaul); purposeful UI motion, 60fps craft, and `emilkowalski/skills` v1.0.0 |
 | [`karrisaarinen`](bots/karrisaarinen/) | Karri Saarinen (`@karrisaarinen`) | `design` | 0 (persona + Linear MCP hint) | Yes | Linear co-founder & CEO (ex-Airbnb DLS, Coinbase); product taste, scoping trade-offs, periodic design resets, and AI workbenches |
+| [`kanekallaway`](bots/kanekallaway/) | Kane Kallaway (`@kanekallaway`) | `founders` | 15 (15 MIT skills + Orca adapter) | Yes | Content strategist & founder of Sandcastles AI / Wavy Labs; Triple Hook alignment, Metric Hierarchy, Content Minutes, and `sandcastles-ai/plugins` v1.0.10 |
+| [`jennyhoyos`](bots/jennyhoyos/) | Jenny Hoyos (`@JennyHoyos`) | `founders` | 0 (persona + `yt-dlp` CLI hint) | Yes | YouTube Shorts creator & studio founder (12M+ subs); 1-second visual hooks, second-by-second retention forensics, 5th-grade scripts, and Shorts RPM / brand-bundle math |
 
 Additional blueprints across `engineering`, `design`, and `founders` (e.g., first-principles founders such as Elon Musk) plug into the exact same directory layout and installer contract.
 
@@ -64,7 +66,7 @@ Install or safely upgrade the `mattpocockuk` persona bot from https://github.com
 6. (Optional) If I also ask to set the bot's avatar to their current X profile picture, read `x.handle` from `bots/mattpocockuk/sources.example.json`, fetch the latest avatar locally to a temp file, upload it via Orca's Edit bot avatar -> Upload flow (never commit images into `orca-bots`), and delete the temp file afterward.
 ```
 
-Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md), [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md), [`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md), and [`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md).
+Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md), [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md), [`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md), [`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md), [`bots/kanekallaway/INSTALL.md`](bots/kanekallaway/INSTALL.md), and [`bots/jennyhoyos/INSTALL.md`](bots/jennyhoyos/INSTALL.md).
 
 ### Option 2: Zero-Dependency Python 3 Installer (Manual CLI)
 
@@ -85,6 +87,8 @@ python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk
 python3 scripts/install.py poteto --bot-home ~/.orca/bots/poteto
 python3 scripts/install.py emilkowalski --bot-home ~/.orca/bots/emilkowalski
 python3 scripts/install.py karrisaarinen --bot-home ~/.orca/bots/karrisaarinen
+python3 scripts/install.py kanekallaway --bot-home ~/.orca/bots/kanekallaway
+python3 scripts/install.py jennyhoyos --bot-home ~/.orca/bots/jennyhoyos
 
 # Install persona files only (skip downloading external upstream skills)
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream

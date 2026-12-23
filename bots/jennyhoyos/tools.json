@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "yt-dlp",
+      "command": "yt-dlp",
+      "check": "yt-dlp --version",
+      "required": false,
+      "purpose": "Optional CLI for inspecting public YouTube Shorts metadata and transcripts when reviewing pacing."
+    }
+  ]
+}

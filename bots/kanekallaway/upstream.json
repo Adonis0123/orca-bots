@@ -1,0 +1,28 @@
+[
+  {
+    "id": "sandcastles-plugins",
+    "repo": "sandcastles-ai/plugins",
+    "branch": "main",
+    "sha": "d27796002999186db8e5d74453486b4ec5bdbfaf",
+    "version": "1.0.10",
+    "license": "MIT",
+    "fetchMode": "tarball",
+    "subpath": "claude",
+    "installMapping": {
+      "mode": "generic",
+      "skillsDir": "skills",
+      "renameSkills": {},
+      "extraFiles": [
+        {
+          "src": "LICENSE",
+          "dst": "skills/sandcastles-adapter/LICENSE"
+        }
+      ],
+      "extraDirs": [],
+      "preserveFiles": [
+        "skills/sandcastles-adapter/SKILL.md"
+      ],
+      "patches": []
+    }
+  }
+]

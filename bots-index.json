@@ -44,6 +44,28 @@
       "hasUpstreamSkills": false,
       "hasTools": true,
       "upstreamSkillsCount": 0
+    },
+    {
+      "slug": "kanekallaway",
+      "displayName": "Kane Kallaway (@kanekallaway)",
+      "category": "founders",
+      "summary": "American content strategist, short-form and YouTube creator, and founder of Sandcastles AI and Wavy Labs. Covers Triple Hook alignment, Metric Hierarchy, Content Minutes, anti-Eduslop application, and 15 MIT upstream skills from sandcastles-ai/plugins.",
+      "summaryZh": "美国内容策略师、短视频与 YouTube 创作者、Sandcastles AI 与 Wavy Labs 创始人，涵盖三层 Hook 对齐、指标层级、内容时长与反 Eduslop 实战，以及来自 sandcastles-ai/plugins 的 15 个 MIT 上游技能。",
+      "path": "bots/kanekallaway",
+      "hasUpstreamSkills": true,
+      "hasTools": true,
+      "upstreamSkillsCount": 15
+    },
+    {
+      "slug": "jennyhoyos",
+      "displayName": "Jenny Hoyos (@JennyHoyos)",
+      "category": "founders",
+      "summary": "YouTube Shorts creator, storyteller, and studio founder (12M+ subscribers). Covers 1-second visual hooks, second-by-second retention forensics, 5th-grade script simplification, and realistic Shorts RPM and brand-bundle math.",
+      "summaryZh": "YouTube Shorts 创作者、故事创作者与内容工作室创始人（1200 万+订阅），涵盖 1 秒视觉 Hook、逐秒留存拆解、五年级可读性精简，以及真实的 Shorts RPM 与品牌打包变现账本。",
+      "path": "bots/jennyhoyos",
+      "hasUpstreamSkills": false,
+      "hasTools": true,
+      "upstreamSkillsCount": 0
     }
   ]
 }

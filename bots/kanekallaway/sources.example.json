@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "bot": "kanekallaway",
+  "displayName": "Kane Kallaway (@kanekallaway)",
+  "github": {
+    "user": "",
+    "watchRepos": [
+      {
+        "repo": "sandcastles-ai/plugins",
+        "branch": "main"
+      }
+    ],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump "
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Kane Kallaway",
+      "Sandcastles AI"
+    ],
+    "mustMatchAny": [
+      "kallaway",
+      "sandcastles.ai"
+    ],
+    "mustMatchDomains": [
+      "sandcastles.ai",
+      "blueprint.game",
+      "content.game",
+      "kallaway.co",
+      "x.com/kanekallaway"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "Kallaway Marketing (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg5WjzrwxRRUUDf7WHKPzsA"
+    },
+    {
+      "name": "Kallaway Tech (YouTube)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnl8_0CEX3mRPMeg4_xEF9w"
+    }
+  ],
+  "x": {
+    "handle": "kanekallaway"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "bro",
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "triageMode": "isolated",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "Concrete short-form hook mechanics, retention case studies, AI content-workflow tools (Sandcastles AI / MCP), and substantive public stance reversals.",
+      "include": [
+        "New hook/retention frameworks backed by real view or conversion data",
+        "Major Sandcastles AI or sandcastles-ai/plugins workflow releases",
+        "Explicit public stance reversals or critiques of content slop and distribution shifts"
+      ],
+      "exclude": [
+        "Short X banter, engagement bait, lifestyle chatter, or memes",
+        "Cohort enrollment countdowns, promo reminders, or routine repo chores"
+      ]
+    }
+  }
+}

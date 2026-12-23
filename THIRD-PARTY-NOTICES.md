@@ -33,6 +33,15 @@ External upstream skill packages are **not vendored** inside `orca-bots`. Instea
 - **License:** MIT License
 - **Attribution:** All 23 skills, 10 companion reference docs, root UI/performance cheatsheets, and upstream README remain the work of Emil Kowalski and contributors under the MIT License. `bots/emilkowalski/skills/emil-skills-pack/SKILL.md` is an independent thin runtime adapter for Orca.
 
+### 4. `sandcastles-ai/plugins`
+
+- **Repository:** `https://github.com/sandcastles-ai/plugins`
+- **Referenced by:** `bots/kanekallaway/upstream.json`
+- **Pinned Version / Commit:** `v1.0.10` (`d27796002999186db8e5d74453486b4ec5bdbfaf`)
+- **Copyright:** Copyright (c) 2026 Sandcastles
+- **License:** MIT License
+- **Attribution:** All 15 skills under `claude/skills/` and the upstream `LICENSE` remain the work of Sandcastles and contributors under the MIT License. `bots/kanekallaway/skills/sandcastles-adapter/SKILL.md` is an independent thin runtime adapter for Orca.
+
 ## Portraits & Trademarks
 
 - No portrait photographs or likeness images of real individuals are stored or redistributed in this repository. Users may configure their own local avatar inside Orca.
