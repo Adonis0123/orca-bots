@@ -6,7 +6,7 @@ description: Runtime adapter, upstream provenance, governance docs, and beta ski
 # Matt Pocock Skills Pack (Orca Edition)
 
 - **Upstream repository:** `https://github.com/mattpocock/skills`
-- **Pinned version / commit:** `v1.3.2` (`6634aff3416b`)
+- **Pinned version / commit:** `v1.3.2` (`688f28b1fffc`)
 - **License:** MIT (full text in `LICENSE`)
 - **Scope:** Installed exclusively in `bot:mattpocockuk`'s own `skills/` directory; global shared skills are untouched.
 
