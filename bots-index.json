@@ -66,6 +66,17 @@
       "hasUpstreamSkills": false,
       "hasTools": true,
       "upstreamSkillsCount": 0
+    },
+    {
+      "slug": "deepnight",
+      "displayName": "Sébastien Bénard (@deepnightfr)",
+      "category": "design",
+      "summary": "French indie game developer, solo founder of Deepnight Games, former Dead Cells lead designer/dev at Motion Twin, and creator of Nuclear Blaze, Tenjutsu, and LDtk. Covers smart-cheating 2D game feel, ruthless scope cutting, hybrid level generation, and bloat-free 2D tooling.",
+      "summaryZh": "法国独立游戏开发者、Deepnight Games 创始人、前 Motion Twin《死亡细胞》首席设计师兼主程，创作了 Nuclear Blaze、Tenjutsu 与开源 2D 关卡编辑器 LDtk；涵盖智能作弊式 2D 手感、无情砍需求、混合式关卡生成与轻量 2D 工具链。",
+      "path": "bots/deepnight",
+      "hasUpstreamSkills": false,
+      "hasTools": true,
+      "upstreamSkillsCount": 0
     }
   ]
 }

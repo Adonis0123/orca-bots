@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "git",
+      "command": "git",
+      "check": "git --version",
+      "required": false,
+      "purpose": "Optional version-control CLI for inspecting game prototypes and level data."
+    },
+    {
+      "name": "gh",
+      "command": "gh",
+      "check": "gh --version",
+      "required": false,
+      "purpose": "Optional GitHub CLI for inspecting open-source game repos such as LDtk or gamefeel."
+    },
+    {
+      "name": "rg",
+      "command": "rg",
+      "check": "rg --version",
+      "required": false,
+      "purpose": "Optional fast search CLI for reviewing gameplay, collision, and feel tuning code."
+    }
+  ]
+}

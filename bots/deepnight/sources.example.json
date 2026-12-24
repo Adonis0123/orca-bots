@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "bot": "deepnight",
+  "displayName": "Sébastien Bénard (@deepnightfr)",
+  "github": {
+    "user": "deepnight",
+    "watchRepos": [
+      {
+        "repo": "deepnight/ldtk",
+        "branch": "master"
+      },
+      {
+        "repo": "deepnight/gameBase",
+        "branch": "master"
+      },
+      {
+        "repo": "deepnight/gamefeel",
+        "branch": "master"
+      }
+    ],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump "
+    ]
+  },
+  "hn": {
+    "queries": [
+      "Sébastien Bénard",
+      "deepnight",
+      "LDtk",
+      "Tenjutsu"
+    ],
+    "mustMatchAny": [
+      "deepnight",
+      "sebastien benard",
+      "sébastien bénard",
+      "ldtk",
+      "tenjutsu",
+      "nuclear blaze"
+    ],
+    "mustMatchDomains": [
+      "deepnight.net",
+      "ldtk.io",
+      "github.com/deepnight",
+      "bsky.app/profile/deepnight.net",
+      "x.com/deepnightfr"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "Deepnight Games Blog",
+      "url": "https://deepnight.net/feed/"
+    }
+  ],
+  "x": {
+    "handle": "deepnightfr"
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "High-signal game design devlogs, game-feel teardowns, LDtk/gameBase releases, and candid indie production lessons from Sébastien Bénard (deepnight).",
+      "include": [
+        "Substantive Tenjutsu or future game devlogs explaining design pivots, combat feel, or scope cuts",
+        "Major releases or architecture updates in LDtk, gameBase, deepnightLibs, or gamefeel",
+        "Concrete post-mortems, 48h jam releases, or candid public stance shifts on indie dev and tooling"
+      ],
+      "exclude": [
+        "Short casual Bluesky or X replies, memes, wishlist reminders, and trailer reposts without design substance",
+        "Routine CI fixes, dependency bumps, or minor typo commits",
+        "Third-party fan art or unverified rumor threads"
+      ]
+    }
+  }
+}
