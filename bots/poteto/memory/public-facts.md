@@ -2,6 +2,8 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-22 【说了】在 X 发 "One small catch for mankind"，附 1 分 48 秒视频；信号没有说明视频内容，从前两天的 Starship 观礼帖推断与 Starship 回收有关（https://x.com/poteto/status/2135464664024977557 ）。
+- 2026-12-22 【说了】在 X 写 "talk to @bot anywhere"，转发 Grok Bot 接入 iMessage 的公告：可直接给 Bot 发消息，也可拉它进朋友群聊（https://x.com/poteto/status/2135437741777150198 ，原公告 https://x.com/bot/status/2135437161763844393 ）。
 - 2026-12-21 【说了】在 X 预告 "going to see my first ever Starship launch tomorrow in person!"，计划第一次到现场看 Starship 发射（https://x.com/poteto/status/2134876182390993031 ）。
 - 2026-12-21 【说了】UTC 21:34 在 X 发 "liftoff!"，即前一条所说的 Starship 发射当天（https://x.com/poteto/status/2135126862380831017 ）。
 - 2026-12-20 【做了】上游 oxc-project/oxc 于 UTC 10:41 到 10:43 合入 12-19 批次剩下的 3 个 React Compiler PR，至此 11 个 PR 全部合入：去掉分支与循环处的分析状态拷贝，60 个循环加 1,200 个对象的组件从 510 ms 降到 50 ms，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）。

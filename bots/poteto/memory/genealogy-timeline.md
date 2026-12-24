@@ -59,3 +59,4 @@
 - **2026-12-20**：【做了】上游 oxc-project/oxc 在 UTC 10:41 到 10:43 合入 12-19 批次剩下的 3 个 PR，11 个 PR 全部合入，含分析状态去拷贝，峰值内存从 341 MiB 降到 24 MiB（https://github.com/oxc-project/oxc/pull/31657 ）、临时 IR 移出 AST arena（https://github.com/oxc-project/oxc/pull/31655 ）和 Oxlint 无 React 文件提前退出（https://github.com/oxc-project/oxc/pull/31661 ）。
 - **2026-12-20**：【说了】在 X 建议纠正 Agent 时让它 "shift left"（https://x.com/poteto/status/2134680206749352047 ）。
 - **2026-12-21**：【说了】在 X 预告第一次到现场看 Starship 发射（https://x.com/poteto/status/2134876182390993031 ），当天 UTC 21:34 发 "liftoff!"（https://x.com/poteto/status/2135126862380831017 ）。
+- **2026-12-22**：【说了】在 X 转发 Grok Bot 接入 iMessage，支持私聊和群聊，延续 12-18 CarPlay 帖“在任何设备上和 bot 对话”的说法（https://x.com/poteto/status/2135437741777150198 ，原公告 https://x.com/bot/status/2135437161763844393 ）。
