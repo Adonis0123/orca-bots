@@ -2,6 +2,7 @@
 
 Dated, verifiable public facts through 2026-12-18 (newest first). Zero private host notes.
 
+- 2026-12-23: 【做了】 The "Writing" list on `emilkowal.ski` was seen linking to *Mental Models for Building with AI*, described there as "How to think about designing and building with AI." This is a new listing of the guide already recorded under 2026-12-09, not a new essay; 2026-12-23 is the detection date. Sources: https://aiforui.dev/mental-models and https://emilkowal.ski
 - 2026-12-21: 【做了】 Authored and merged `sonner#825`, fixing two toast bugs: reusing an ID during an exit could lose the new toast when the old removal timer fired, and updates published by a polling loop could arrive after a newer status from a different task. A replacement toast now gets its own React key, and updates apply in publication order. Sources: https://github.com/emilkowalski/sonner/pull/825 and https://github.com/emilkowalski/sonner/commit/0d32cb4cdab9bba16d373bd2b73450c1ae4a321b
 - 2026-12-18: Announced Christmas break returning in 2027 on X (`@emilkowalski`, 129.9K followers); `aiforui.dev` early-bird enrollment window (Dec 8-18, $399 early bird / $499 full) surpassed 4,600-5,000 students with 25 lessons and 26+ course-exclusive skills.
 - 2026-12-17: Released `/ui-research` skill in `emilkowalski/skills` (MIT, 66.5k+ GitHub stars, 5.1M+ `skills.sh` installs, 23 skills including standalone `write-swift`) and fixed Snyk prompt-injection findings in commit `82d613b20a`.
