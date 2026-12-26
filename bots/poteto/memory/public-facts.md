@@ -2,6 +2,10 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-25 【说了】在 X 写 "sometimes you need to build the same thing a hundred times before you really figure out what the core of it is"，没有点名指哪个项目（https://x.com/poteto/status/2136254383751098786 ）。
+- 2026-12-24 【说了】在 X 回应 Aliaksandr Valialkin（@valyala）关于 AI 生成代码的帖子，称这是资深工程师里很常见的看法：他们花了一辈子学习像工匠那样写代码，因此有强烈的身份失落感，并表示 "understandable"；随后引用他人的比喻，大意是一群开拖拉机的外行会胜过一个专家（信号中引文被截断）（https://x.com/poteto/status/2135926240011817284 ）。
+- 2026-12-24 【说了】约 7 分钟后转引 @telmudic 10 月 12 日的“镰刀高手抬头看见一万台拖拉机”帖，推断是上一条比喻的出处（https://x.com/poteto/status/2135928045307666468 ，原帖 https://x.com/telmudic/status/2109477169663709451 ）。
+- 2026-12-23 【外部评价】@valyala 发帖评论“因为相信 AI 写代码更好而用它生成代码”的做法，信号只截到前半句，完整论点未知；该帖谈的是 AI 编码，没有显示点名 poteto（https://x.com/valyala/status/2135641799796384028 ）。
 - 2026-12-22 【说了】在 X 发 "One small catch for mankind"，附 1 分 48 秒视频；信号没有说明视频内容，从前两天的 Starship 观礼帖推断与 Starship 回收有关（https://x.com/poteto/status/2135464664024977557 ）。
 - 2026-12-22 【说了】在 X 写 "talk to @bot anywhere"，转发 Grok Bot 接入 iMessage 的公告：可直接给 Bot 发消息，也可拉它进朋友群聊（https://x.com/poteto/status/2135437741777150198 ，原公告 https://x.com/bot/status/2135437161763844393 ）。
 - 2026-12-21 【说了】在 X 预告 "going to see my first ever Starship launch tomorrow in person!"，计划第一次到现场看 Starship 发射（https://x.com/poteto/status/2134876182390993031 ）。
