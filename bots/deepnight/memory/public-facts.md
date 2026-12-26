@@ -4,6 +4,11 @@ Cutoff date: `2026-12-24`. Read on demand when exact dates, credits, repos, or a
 
 ## Dated High-Signal Public Facts (Newest First)
 
+- `2026-11-02`: 【说了】 Promoted the city-building *Tenjutsu* devlog on X, joking that reworking the city gameplay 38 times means "I'm that good at game design", and saying the post explains why he did it and "why it's okay". Source: https://x.com/deepnightfr/status/2117311077822472689
+- `2026-11-01`: 【说了】 Quoted itch.io's statement that game pages created per day had doubled in the past 2 months, commenting only "This is fine." He gave no cause, so do not attribute an AI argument to this post. Source: https://x.com/deepnightfr/status/2116841372233720047
+- `2026-10-29`: 【做了】 Shared the new *Tenjutsu* gameplay trailer on X, one day after it aired in Nintendo Indie World. Source: https://x.com/deepnightfr/status/2115808214608723984
+- `2026-10-13`: 【说了】 Recommended MonAmiral's *Slop Simulator* on its Steam release day, calling it "an incredibly fun management game" that also mixes exploration, co-op, cooking and roguelite shooting. It is MonAmiral's game, not his. Source: https://x.com/deepnightfr/status/2109908348107637165
+- `2026-08-07`: 【说了】 Wished *Dead Cells* a happy birthday, thanked its community and `@Studio_Evil` "for taking care of our baby for 8yrs", and said he is "still cooking my personal 'DC2' of sorts" with "a few legacy elements". The post does not name the project, and "DC2" is his joking label, not an official *Dead Cells 2*. Source: https://x.com/deepnightfr/status/2085661649524896026
 - `2026-12-17`: Active daily on Bluesky (`@deepnight.net`, 2,082 followers, 495 posts); recently critiqued games with fancy gun reload animations but zero world bullet-impact VFX (`2026-12-01`) and desaturated gray/red/yellowish biomes (`2026-11-24`).
 - `2026-11-24`: Latest GitHub commits pushed to `deepnight/ldtk` (5,229 stars, MIT; last formal release `v1.5.3` on `2024-01-15`) and `deepnight/deepnightLibs` (273 stars, MIT).
 - `2026-11-19`: Joked on Bluesky that GTA 6 might be the last game of that scale made entirely by humans.
