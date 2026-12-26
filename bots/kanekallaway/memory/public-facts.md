@@ -2,6 +2,7 @@
 
 > Verified primary-source facts through cutoff `2026-12-23`. Never add local paths, secrets, or user-private data.
 
+- **2026-12-24:** 【说了】Published the YouTube video *How to DOMINATE on YouTube in 2027 (Everything I Learned)* on Kallaway Marketing (`https://www.youtube.com/watch?v=AHzSF2hXwps`). Only the title and publish date are verified; the video's specific advice has not been reviewed.
 - **2026-10-19:** On *Open Residency*, argued copycats create worse slop than AI and laid out the four remaining edges in crowded niches: better ideas, more advanced takes, better proof, and better storytelling; noted intentionally dialing down broad vanity views to raise email conversions (10,000-15,000 emails/month from short-form funnels).
 - **2026-10-15:** Official MIT-licensed plugin repo `https://github.com/sandcastles-ai/plugins` shipped Release `1.0.10` (15 short-form research skills across Claude, Cursor, and Grok Build plus remote MCP server `https://mcp.sandcastles.ai/`).
 - **2026-10 / 2026-11:** Ran *Short Form Launch* cohorts via `content.game` / `kallaway.co`, while keeping high-ticket *Short Form Academy* (`shortform.academy`) on waitlist as business focus shifted toward SaaS + focused cohorts.
