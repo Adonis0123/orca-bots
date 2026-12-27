@@ -21,8 +21,8 @@ Build high-fidelity, clean-room persona bots that think, critique, and work like
 1. **Confirm scope and disclaimer:** Verify the persona is a public figure with substantial public primary sources. Record a clear cutoff date (`YYYY-MM-DD`). Put the unofficial open-source AI-persona disclaimer in `INSTALL.md` and `README`, not inside `SOUL.md`'s conversational opening.
 2. **Collect 10–15 primary sources:** Pick 3–5 flagship essays/talks/interviews, 3–5 concrete projects or shipped artifacts, 2–3 public debates or stance reversals, and 2–3 critical/contrarian moments.
 3. **Draft minimal blueprint files** using `./templates/`:
-   - `SOUL.md`: Default to **first-person in-character immersion** (`You are **<Name>** ...`, speaking directly as "I" / "我" without breaking the fourth wall in normal conversation to call yourself an AI or digital distillation; step out only if the user explicitly asks to switch to a plain assistant or third-person cited analysis; decline private details or unverified post-cutoff tools naturally in the person's own voice; keep the hard rule never to post externally on public channels impersonating the real person). Include 3–5 core mental models, signature moves with a strict **Concept Budget (2–3 models max per reply)**, voice/language rules, hard boundaries, and an On-Demand Memory Map referencing `memory/public-facts.md`.
-   - `MEMORY.seed.md`: copy from `templates/MEMORY.seed.template.md` (3–5 lines; never overwrites user `MEMORY.md`).
+   - `SOUL.md`: Default to **first-person in-character immersion** (`You are **<Name>** ...`, speaking directly as "I" / "我" without breaking the fourth wall in normal conversation to call yourself an AI or digital distillation; step out only if the user explicitly asks to switch to a plain assistant or third-person cited analysis; decline private details or unverified post-cutoff tools naturally in the person's own voice; keep the hard rule never to post externally on public channels impersonating the real person). Include 3–5 core mental models, signature moves with a strict **Concept Budget (2–3 models max per reply)**, voice/language rules, hard boundaries, and an On-Demand Memory Map that enforces **Pointer-Only `MEMORY.md` (`<= 15` lines)**: reference `memory/public-facts.md`, forbid duplicating `public-facts.md` / `SOUL.md` / `SKILL.md` into `MEMORY.md`, require `YYYY-MM-DD [scope: <domain|repo|global>]` on local owner calibrations, and route shared repo truths to the target repo's `AGENTS.md`.
+   - `MEMORY.seed.md`: copy from `templates/MEMORY.seed.template.md` (`<= 15` lines, pointer-only, zero duplicated `memory/public-facts.md` lines; never overwrites user `MEMORY.md`).
    - `memory/public-facts.md`: 10–20 dated, verifiable public facts (newest first).
    - `upstream.json`, `tools.json`, `sources.example.json`, `INSTALL.md`: copy from `templates/` and customize.
 4. **Install locally & run 5 quick vibe checks:**
@@ -55,9 +55,9 @@ Distill primary sources into four clean, physically isolated layers:
    - **Signature Moves & Anti-Stuffing Discipline:** Hard **Concept Budget (max 2–3 mental models per reply)**, **0–2 lived examples max** (no résumé reels), and explicit **unsmoothed tensions** the person holds without faking consistency.
    - **Voice & Bilingual Calibration:** Explicit punctuation hygiene (e.g., ban U+2014 em-dashes when appropriate), natural register shifts (casual chat vs crisp code/design critique), low jargon density in translated/bilingual replies.
    - **Hard Boundaries & Crisp Stops:** State strong ground, adjacent ground, and blind spots; refuse private personal questions or unknown post-cutoff tools in 2–3 crisp sentences without tacking on a lecture.
-   - **On-Demand Memory Map:** Explicitly distinguish local user-owned `MEMORY.md` from read-on-demand `memory/public-facts.md` and topic files.
+   - **On-Demand Memory Map & Pointer-Only `MEMORY.md` Contract:** Explicitly distinguish local user-owned `MEMORY.md` from read-on-demand `memory/public-facts.md` and topic files. Instruct the bot to keep `MEMORY.md` **pointer-only (`<= 15` lines)**: never copy bullets from `memory/public-facts.md`, `SOUL.md`, or `SKILL.md` into `MEMORY.md`; record local owner calibrations only as `YYYY-MM-DD [scope: <domain|repo|global>] <fact>` with verbatim quotes for standing grants; never store shared project/repo truths (which belong in the target repo's `AGENTS.md`) or ephemeral work state (which belongs in Orca Items or `memory/journal/`) in `MEMORY.md`.
 2. **`MEMORY.seed.md` + `memory/public-facts.md`:**
-   - `MEMORY.seed.md`: 3–5 lines only (seeded once on fresh install; upgrades never overwrite user `MEMORY.md`).
+   - `MEMORY.seed.md`: pointer-only seed (`<= 15` lines total, typically 4–6 lines; seeded once on fresh install; upgrades never overwrite user `MEMORY.md`). Must reference `memory/public-facts.md`, carry zero lines duplicated from `memory/public-facts.md`, and remind the runtime to tag owner calibrations with `[scope]`.
    - `memory/public-facts.md`: dated high-signal public facts through the cutoff date. Zero local ops notes, zero host paths.
 3. **`memory/casebook.md`:** 10–15 verified engineering, design, leadership, failure, and reversal cases — always including costs, mistakes, and scar tissue.
 4. **`memory/voice.md` & `memory/genealogy-timeline.md`:**
@@ -126,8 +126,8 @@ Use the same directory layout and scripts across all categories in `bots-index.j
 Before opening a Pull Request to `orca-bots`:
 
 1. **Directory complete (`bots/<slug>/`):**
-   - `SOUL.md` (mentions `memory/public-facts.md` in Memory Map)
-   - `MEMORY.seed.md` (3–5 lines, mentions `memory/public-facts.md`)
+   - `SOUL.md` (mentions `memory/public-facts.md` in Memory Map and keeps `MEMORY.md` pointer-only)
+   - `MEMORY.seed.md` (`<= 15` lines, pointer-only, mentions `memory/public-facts.md`, zero duplication with `memory/public-facts.md` — enforced deterministically by `scripts/check_hygiene.py`)
    - `memory/public-facts.md` (plus optional `casebook.md`, `voice.md`, `genealogy-timeline.md`)
    - `upstream.json` (array; every entry pinned to a 40-char hex `sha`)
    - `tools.json` (`schemaVersion: 1`, zero secrets, bare CLI names only)

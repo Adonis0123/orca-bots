@@ -224,6 +224,106 @@ class TestHygieneGate(unittest.TestCase):
             ok, _ = hygiene.run_all_checks(repo_copy, skip_e2e=True)
             self.assertFalse(ok)
 
+    def test_catches_memory_seed_duplicating_public_facts_and_exceeding_line_budget(self) -> None:
+        # 1. Exact duplicate of a memory/public-facts.md bullet in MEMORY.seed.md fails hygiene
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_copy = self._clone_repo(Path(tmp))
+            facts_path = repo_copy / "bots" / "mattpocockuk" / "memory" / "public-facts.md"
+            first_bullet = next(
+                line for line in facts_path.read_text(encoding="utf-8").splitlines() if line.startswith("- ")
+            )
+            seed_path = repo_copy / "bots" / "mattpocockuk" / "MEMORY.seed.md"
+            seed_path.write_text(seed_path.read_text(encoding="utf-8") + "\n" + first_bullet + "\n", encoding="utf-8")
+            ok, results = hygiene.run_all_checks(repo_copy, skip_e2e=True)
+            self.assertFalse(ok)
+            struct_errs = dict(results)["3. Structure & schema validation"]
+            self.assertTrue(any("duplicates memory/public-facts.md" in e for e in struct_errs), struct_errs)
+
+        # 2. Re-dated / lightly paraphrased duplicate of a public-facts.md bullet fails via bigram containment
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_copy = self._clone_repo(Path(tmp))
+            facts_path = repo_copy / "bots" / "poteto" / "memory" / "public-facts.md"
+            first_bullet = next(
+                line for line in facts_path.read_text(encoding="utf-8").splitlines() if line.startswith("- ")
+            )
+            reworded = "- 2026-12-27 " + first_bullet[2:].split(" ", 1)[-1]
+            seed_path = repo_copy / "bots" / "poteto" / "MEMORY.seed.md"
+            seed_path.write_text(seed_path.read_text(encoding="utf-8") + "\n" + reworded + "\n", encoding="utf-8")
+            ok, results = hygiene.run_all_checks(repo_copy, skip_e2e=True)
+            self.assertFalse(ok)
+            struct_errs = dict(results)["3. Structure & schema validation"]
+            self.assertTrue(any("duplicates memory/public-facts.md" in e for e in struct_errs), struct_errs)
+
+        # 3. Pointer-only line cap (> 15 lines) in MEMORY.seed.md fails hygiene
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_copy = self._clone_repo(Path(tmp))
+            seed_path = repo_copy / "bots" / "deepnight" / "MEMORY.seed.md"
+            filler = "\n".join(f"- 2026-12-27 [scope: global] Unique calibration item number {i}." for i in range(14))
+            seed_path.write_text(seed_path.read_text(encoding="utf-8") + "\n" + filler + "\n", encoding="utf-8")
+            ok, results = hygiene.run_all_checks(repo_copy, skip_e2e=True)
+            self.assertFalse(ok)
+            struct_errs = dict(results)["3. Structure & schema validation"]
+            self.assertTrue(any("exceeding pointer-only max" in e for e in struct_errs), struct_errs)
+
+        # 4. Direct helper catches MEMORY.md duplicating public-facts.md while allowing clean scoped calibration
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            facts = tmp_dir / "public-facts.md"
+            facts.write_text(
+                "# Public Facts\n\n- 2026-12-20 Shipped sandcastle v1.4 with container worktree lock and fast rollback.\n",
+                encoding="utf-8",
+            )
+            clean_mem = tmp_dir / "MEMORY.md"
+            clean_mem.write_text(
+                "# Memory\n\n- Dated public facts live in `memory/public-facts.md`.\n"
+                "- 2026-12-27 [scope: domain] Prefer concise Chinese summaries.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(hygiene.check_memory_vs_public_facts(clean_mem, facts), [])
+
+            dup_mem = tmp_dir / "MEMORY.dup.md"
+            dup_mem.write_text(
+                clean_mem.read_text(encoding="utf-8")
+                + "- 2026-12-20 Shipped sandcastle v1.4 with container worktree lock and fast rollback.\n",
+                encoding="utf-8",
+            )
+            errs = hygiene.check_memory_vs_public_facts(dup_mem, facts)
+            self.assertTrue(any("duplicates memory/public-facts.md" in e for e in errs), errs)
+
+        # 5. Regression (#13): [scope: ...]-prefixed copies (short exact AND slightly extended) are caught
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            facts = tmp_dir / "public-facts.md"
+            facts.write_text(
+                "# Public Facts\n\n"
+                "- 2026-12-20 Shipped sandcastle v1.4 with container worktree lock and fast rollback.\n"
+                "- 2026-12-18 Based in Orange County, CA.\n",
+                encoding="utf-8",
+            )
+
+            # Extended copy with [scope: ...] prefix and extra trailing commentary
+            extended_mem = tmp_dir / "MEMORY.extended.md"
+            extended_mem.write_text(
+                "# Memory\n\n"
+                "- Dated public facts live in `memory/public-facts.md`.\n"
+                "- 2026-12-27 [scope: game-dev] Shipped sandcastle v1.4 with container worktree lock and fast rollback "
+                "(noted for reference whenever reviewing sandbox proposals).\n",
+                encoding="utf-8",
+            )
+            ext_errs = hygiene.check_memory_vs_public_facts(extended_mem, facts)
+            self.assertTrue(any("duplicates memory/public-facts.md:3" in e for e in ext_errs), ext_errs)
+
+            # Short exact bullet (< 6 tokens) prefixed with [scope: bio]
+            short_scoped_mem = tmp_dir / "MEMORY.short.md"
+            short_scoped_mem.write_text(
+                "# Memory\n\n"
+                "- Dated public facts live in `memory/public-facts.md`.\n"
+                "- [scope: bio] 2026-12-18 Based in Orange County, CA.\n",
+                encoding="utf-8",
+            )
+            short_errs = hygiene.check_memory_vs_public_facts(short_scoped_mem, facts)
+            self.assertTrue(any("duplicates memory/public-facts.md:4" in e and "exact match" in e for e in short_errs), short_errs)
+
 
 if __name__ == "__main__":
     unittest.main()

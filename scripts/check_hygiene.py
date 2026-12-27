@@ -46,6 +46,37 @@ from hygiene_rules import (  # noqa: E402
 
 VALID_CATEGORIES = {"engineering", "design", "founders"}
 VALID_FETCH_MODES = {"tarball", "sparse-checkout"}
+MEMORY_MAX_LINES = 15
+MEMORY_DUP_CONTAINMENT = 0.75
+
+BULLET_LINE_RE = re.compile(r"^\s*[-*]\s+(.+?)\s*$")
+LEADING_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\s+")
+LEADING_SCOPE_RE = re.compile(r"^\[scope:[^\]]*\]\s*", re.IGNORECASE)
+LEADING_TAG_RE = re.compile(r"^【[^】]+】\s*")
+WORD_TOKEN_RE = re.compile(r"[a-z0-9]{3,}")
+CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
+EN_STOPWORDS = {
+    "the",
+    "and",
+    "for",
+    "with",
+    "that",
+    "this",
+    "from",
+    "are",
+    "was",
+    "were",
+    "will",
+    "not",
+    "you",
+    "your",
+    "its",
+    "into",
+    "has",
+    "have",
+    "live",
+    "read",
+}
 
 LOCAL_ONLY_SOURCE_KEYS = {
     "botHome",
@@ -292,6 +323,95 @@ def _validate_export_whitelist(slug: str, whitelist_path: Path) -> list[str]:
     return errors
 
 
+def _extract_markdown_bullets(text: str) -> list[tuple[int, str]]:
+    bullets: list[tuple[int, str]] = []
+    for line_no, raw in enumerate(text.splitlines(), start=1):
+        match = BULLET_LINE_RE.match(raw)
+        if match:
+            bullets.append((line_no, match.group(1).strip()))
+    return bullets
+
+
+def _normalize_fact_bullet(text: str) -> str:
+    cleaned = re.sub(r"\s+", " ", text.strip())
+    while True:
+        updated = LEADING_DATE_RE.sub("", cleaned)
+        updated = LEADING_SCOPE_RE.sub("", updated)
+        updated = LEADING_TAG_RE.sub("", updated)
+        if updated == cleaned:
+            break
+        cleaned = updated.strip()
+    return cleaned.strip().lower()
+
+
+def _fact_tokens(text: str) -> set[str]:
+    """Mixed language tokens: English words (>=3 chars, minus stopwords) + CJK char 2-grams."""
+    lowered = text.lower()
+    tokens = {w for w in WORD_TOKEN_RE.findall(lowered) if w not in EN_STOPWORDS}
+    for run in CJK_RUN_RE.findall(lowered):
+        if len(run) >= 2:
+            tokens.update(run[i : i + 2] for i in range(len(run) - 1))
+    return tokens
+
+
+def check_memory_vs_public_facts(
+    memory_path: Path,
+    public_facts_path: Path | None,
+    *,
+    label: str | None = None,
+    max_lines: int = MEMORY_MAX_LINES,
+    containment_threshold: float = MEMORY_DUP_CONTAINMENT,
+) -> list[str]:
+    """Enforce pointer-only MEMORY.md / MEMORY.seed.md line budget and zero public-facts.md duplication."""
+    errors: list[str] = []
+    display = label or memory_path.as_posix()
+    if not memory_path.is_file():
+        return errors
+
+    mem_text = memory_path.read_text(encoding="utf-8")
+    mem_lines = mem_text.splitlines()
+    if len(mem_lines) > max_lines:
+        errors.append(
+            f"{display} has {len(mem_lines)} lines, exceeding pointer-only max of {max_lines} lines"
+        )
+
+    if public_facts_path is None or not public_facts_path.is_file():
+        return errors
+
+    facts_text = public_facts_path.read_text(encoding="utf-8")
+    fact_entries: list[tuple[int, str, str, set[str]]] = []
+    for fact_line_no, fact_raw in _extract_markdown_bullets(facts_text):
+        fact_norm = _normalize_fact_bullet(fact_raw)
+        fact_entries.append((fact_line_no, fact_raw, fact_norm, _fact_tokens(fact_norm)))
+
+    if not fact_entries:
+        return errors
+
+    for mem_line_no, mem_raw in _extract_markdown_bullets(mem_text):
+        mem_norm = _normalize_fact_bullet(mem_raw)
+        mem_toks = _fact_tokens(mem_norm)
+        is_pointer = "memory/public-facts.md" in mem_raw.lower()
+
+        for fact_line_no, fact_raw, fact_norm, fact_toks in fact_entries:
+            if mem_raw == fact_raw or (len(mem_norm) >= 12 and mem_norm == fact_norm):
+                errors.append(
+                    f"{display}:{mem_line_no} duplicates memory/public-facts.md:{fact_line_no} (exact match)"
+                )
+                break
+            if is_pointer:
+                continue
+            if len(mem_toks) >= 6 and len(fact_toks) >= 6:
+                overlap = len(mem_toks & fact_toks) / min(len(mem_toks), len(fact_toks))
+                if overlap >= containment_threshold:
+                    errors.append(
+                        f"{display}:{mem_line_no} duplicates memory/public-facts.md:{fact_line_no} "
+                        f"(token containment {overlap:.2f} >= {containment_threshold:.2f})"
+                    )
+                    break
+
+    return errors
+
+
 def _walk_keys(obj: Any) -> set[str]:
     keys: set[str] = set()
     if isinstance(obj, dict):
@@ -325,6 +445,21 @@ def check_structure_and_schema(repo_root: Path) -> list[str]:
         stext = skill_md.read_text(encoding="utf-8")
         if not stext.startswith("---\n") or "name: create-persona-bot" not in stext:
             errors.append("skills/create-persona-bot/SKILL.md missing required frontmatter name: create-persona-bot")
+
+    seed_tpl = repo_root / "skills" / "create-persona-bot" / "templates" / "MEMORY.seed.template.md"
+    if not seed_tpl.is_file():
+        errors.append("missing skills/create-persona-bot/templates/MEMORY.seed.template.md")
+    else:
+        tpl_text = seed_tpl.read_text(encoding="utf-8")
+        if "memory/public-facts.md" not in tpl_text:
+            errors.append("skills/create-persona-bot/templates/MEMORY.seed.template.md must reference memory/public-facts.md")
+        errors.extend(
+            check_memory_vs_public_facts(
+                seed_tpl,
+                None,
+                label="skills/create-persona-bot/templates/MEMORY.seed.template.md",
+            )
+        )
 
     index_path = repo_root / "bots-index.json"
     if not index_path.is_file():
@@ -387,9 +522,26 @@ def check_structure_and_schema(repo_root: Path) -> list[str]:
             errors.append(f"bots/{slug}/SOUL.md must reference memory/public-facts.md in its Memory Map")
 
         seed_path = bot_dir / "MEMORY.seed.md"
+        facts_path = bot_dir / "memory" / "public-facts.md"
         if seed_path.is_file():
             if "memory/public-facts.md" not in seed_path.read_text(encoding="utf-8"):
                 errors.append(f"bots/{slug}/MEMORY.seed.md must reference memory/public-facts.md")
+            errors.extend(
+                check_memory_vs_public_facts(
+                    seed_path,
+                    facts_path,
+                    label=f"bots/{slug}/MEMORY.seed.md",
+                )
+            )
+        runtime_memory = bot_dir / "MEMORY.md"
+        if runtime_memory.is_file():
+            errors.extend(
+                check_memory_vs_public_facts(
+                    runtime_memory,
+                    facts_path,
+                    label=f"bots/{slug}/MEMORY.md",
+                )
+            )
 
         up_errs, up_count = _validate_upstream_json(slug, bot_dir / "upstream.json")
         errors.extend(up_errs)
