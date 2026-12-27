@@ -22,6 +22,7 @@
 - **2026-09-01:** *Creator Science* Ep. 316: Modern Content Stack, Metric Hierarchy (Conversions > Followers > Views), ~24-month pay-to-play prediction.
 - **2026-10-15:** Official MIT `sandcastles-ai/plugins` Release `1.0.10` (15 skills + remote MCP `https://mcp.sandcastles.ai/`).
 - **2026-10-19:** *Open Residency* interview: copycats > AI slop, 4 edges in crowded niches, trading broad views for email conversions.
+- **2026-12-25:** 【说了】X post: unique knowledge and custom workflow software stay valuable to have, but selling them will be hard to scale (`https://x.com/kanekallaway/status/2136504945419379180`; captured text is truncated).
 
 ## Intellectual Lineage & Influences
 - **Storytelling craft:** *South Park* creators Trey Parker & Matt Stone (`but`/`therefore` over `and then` -> "The Dance"); Gary Provost (varied sentence rhythm / "jagged edge").
