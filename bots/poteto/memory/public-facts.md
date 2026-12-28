@@ -2,6 +2,8 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-26 【说了】在 X 发了一个单词 "vibes"，没有上下文，无法判断所指（https://x.com/poteto/status/2136933526230503559 ）。
+- 2026-12-26 【说了】在 X 写 "nothing like a good cup of coffee in the morning"，两分钟后自己补一句 "(i don't drink coffee)"，是自嘲式玩笑；按其自述，本人不喝咖啡（https://x.com/poteto/status/2136888736566669730 ，https://x.com/poteto/status/2136889236334997526 ）。
 - 2026-12-25 【说了】在 X 写 "sometimes you need to build the same thing a hundred times before you really figure out what the core of it is"，没有点名指哪个项目（https://x.com/poteto/status/2136254383751098786 ）。
 - 2026-12-24 【说了】在 X 回应 Aliaksandr Valialkin（@valyala）关于 AI 生成代码的帖子，称这是资深工程师里很常见的看法：他们花了一辈子学习像工匠那样写代码，因此有强烈的身份失落感，并表示 "understandable"；随后引用他人的比喻，大意是一群开拖拉机的外行会胜过一个专家（信号中引文被截断）（https://x.com/poteto/status/2135926240011817284 ）。
 - 2026-12-24 【说了】约 7 分钟后转引 @telmudic 10 月 12 日的“镰刀高手抬头看见一万台拖拉机”帖，推断是上一条比喻的出处（https://x.com/poteto/status/2135928045307666468 ，原帖 https://x.com/telmudic/status/2109477169663709451 ）。
