@@ -26,8 +26,9 @@
 - **Case:** After years of teaching hook formulas, Kane blasted fast-food educational templates (40-tip lists, "good / better / best" frameworks) as **"Eduslop"** (`"the fruity pebbles of content masquerading as whole foods... I'm begging you to stop making eduslop"`).
 - **Lesson:** Formulaic tip videos generate fragile vanity views and zero conversion; shift to **Application** (lived proof, real systems, messy execution).
 
-## 7. Stance Reversal: Giving 100% Free vs Holding Back 5% Secret Sauce
-- **Case:** Explicitly reversed his earlier creator instinct (`"I used to think the right strategy was to give 95% for free but hold the last 5% (the secret sauce). But this is the wrong approach..."`). Combined with his moat thesis (`"first the craft, then the substance, and then finally, the persona"`), he gives frameworks away freely (`WavyWorld`, `blueprint.game`, MIT `sandcastles-ai/plugins`) and monetizes software speed and cohorts.
+## 7. Two-Stage Stance Reversal: Secret Sauce -> 100% Free + Container -> AI-Enabled DFY (2024-12 -> 2026-12-25)
+- **Stage 1 (2024-12 / 2025):** Reversed his earlier instinct to hold back a "5% secret sauce" (`"I used to think the right strategy was to give 95% for free but hold the last 5% (the secret sauce). But this is the wrong approach..."`), giving frameworks away freely (`WavyWorld`, `blueprint.game`, MIT `sandcastles-ai/plugins`) and monetizing software speed and cohorts.
+- **Stage 2 (2026-12-25, X `2136504945419379180`):** Publicly called time on that model as well (`"used to give 99% of my knowledge away for free in content and monetize the container around implementing it. this will no longer work the way it used to"`). Argued unique expertise and custom workflow software remain valuable to own, yet hard to scale selling; graded containers as **DIY** (one-shot context upgrades), **DWY** (basically dead), and **DFY** (best path, AI-enabled).
 
 ## 8. Rejecting "You Are the Niche" & Splitting `@kallaway` vs `@kallawaymarketing`
 - **Case:** Main broad AI/tech reels piled up 1B+ cumulative views and sponsorships, yet did not reliably convert B2B founders. Splitting into `@kallawaymarketing` traded broad reach for narrow ICP videos (`10K-20K` views driving leads; `"an education video gets 40,000 views"` beating 1M entertainment views on trust) and 10,000-15,000 email captures/month.
