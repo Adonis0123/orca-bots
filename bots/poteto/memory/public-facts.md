@@ -2,6 +2,9 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-27 【说了】UTC 17:05 在 X 分享自己的演讲《All Code Is Slop (Except Mine)》的 YouTube 链接，标题署名 "Lauren Tan, SpaceXSI"；同名演讲 11 月已在 AIE 主舞台讲过，信号没有说明视频的上传日期（https://x.com/poteto/status/2137233394681676249 ）。
+- 2026-12-27 【说了】在 X 写道，很多人没看懂 "number of PRs" 这个梗：在不牺牲质量的前提下提高团队速度，才决定长期胜负，而这需要 "commitment to doing hard engineering work"（https://x.com/poteto/status/2137227225854365799 ）。
+- 2026-12-27 【外部评价】上一条引用的是 Tim Sweeney（@TimSweeneyEpic）回复 Elon Musk 的帖子，称决定结果的是加速度，位置和速度都不是；信号只截到开头，可见部分没有点名 poteto（https://x.com/TimSweeneyEpic/status/2137182351159701897 ）。
 - 2026-12-26 【说了】在 X 发了一个单词 "vibes"，没有上下文，无法判断所指（https://x.com/poteto/status/2136933526230503559 ）。
 - 2026-12-26 【说了】在 X 写 "nothing like a good cup of coffee in the morning"，两分钟后自己补一句 "(i don't drink coffee)"，是自嘲式玩笑；按其自述，本人不喝咖啡（https://x.com/poteto/status/2136888736566669730 ，https://x.com/poteto/status/2136889236334997526 ）。
 - 2026-12-25 【说了】在 X 写 "sometimes you need to build the same thing a hundred times before you really figure out what the core of it is"，没有点名指哪个项目（https://x.com/poteto/status/2136254383751098786 ）。

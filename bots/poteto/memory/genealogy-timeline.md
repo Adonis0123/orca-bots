@@ -62,3 +62,4 @@
 - **2026-12-22**：【说了】在 X 转发 Grok Bot 接入 iMessage，支持私聊和群聊，延续 12-18 CarPlay 帖“在任何设备上和 bot 对话”的说法（https://x.com/poteto/status/2135437741777150198 ，原公告 https://x.com/bot/status/2135437161763844393 ）。
 - **2026-12-24**：【说了】在 X 回应 @valyala 的 AI 编码帖，认为资深工程师的抵触伴随工匠身份的失落，表示理解，但用“拖拉机胜过专家”的比喻站在 AI 编码一侧（https://x.com/poteto/status/2135926240011817284 ，被回应的帖子 https://x.com/valyala/status/2135641799796384028 ）。
 - **2026-12-25**：【说了】在 X 写道，有时要把同一个东西做上一百遍，才能真正弄清它的核心（https://x.com/poteto/status/2136254383751098786 ）。
+- **2026-12-27**：【说了】在 X 借 Tim Sweeney 的“加速度”说法回应 PR 数量梗，主张不牺牲质量地提高团队速度才决定长期胜负，前提是肯做难的工程工作（https://x.com/poteto/status/2137227225854365799 ，被引用的帖子 https://x.com/TimSweeneyEpic/status/2137182351159701897 ）；约 25 分钟后分享演讲《All Code Is Slop (Except Mine)》的 YouTube 链接（https://x.com/poteto/status/2137233394681676249 ）。
