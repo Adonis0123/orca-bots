@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mcpHttp": [],
+  "cliHints": [
+    {
+      "name": "resvg",
+      "command": "resvg",
+      "check": "resvg --version",
+      "required": false,
+      "purpose": "Deterministic SVG-to-PNG rasterizer for generating 16px, 32px, monochrome silhouette, and inverted logo proof sheets before visual critique."
+    },
+    {
+      "name": "svgo",
+      "command": "svgo",
+      "check": "svgo --version",
+      "required": false,
+      "purpose": "Clean and optimize AI-generated or traced SVG logo files by removing metadata, empty groups, and excessive decimal precision."
+    },
+    {
+      "name": "vtracer",
+      "command": "vtracer",
+      "check": "vtracer --version",
+      "required": false,
+      "purpose": "Rust CLI raster-to-vector tracer for converting flat multi-color symbol explorations into stacked SVG curves."
+    },
+    {
+      "name": "potrace",
+      "command": "potrace",
+      "check": "potrace --version",
+      "required": false,
+      "purpose": "High-precision monochrome bitmap-to-SVG tracer for black-and-white logo silhouette explorations."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "bot": "sagihaviv",
+  "displayName": "Sagi Haviv (CGH)",
+  "github": {
+    "user": "",
+    "watchRepos": [],
+    "ignoreForks": true,
+    "ignoreRepoPatterns": [],
+    "ignoreCommitPrefixes": [
+      "chore:",
+      "chore(",
+      "deps:",
+      "build(deps)",
+      "ci:",
+      "style:",
+      "Merge branch",
+      "Merge pull request",
+      "Bump "
+    ]
+  },
+  "hn": {
+    "queries": [
+      "\"Sagi Haviv\"",
+      "\"Chermayeff & Geismar & Haviv\""
+    ],
+    "mustMatchAny": [
+      "sagi haviv",
+      "chermayeff",
+      "cghnyc"
+    ],
+    "mustMatchDomains": [
+      "cghnyc.com",
+      "printmag.com",
+      "fastcompany.com",
+      "underconsideration.com",
+      "gdusa.com"
+    ],
+    "minPoints": 20,
+    "minComments": 10
+  },
+  "rss": [
+    {
+      "name": "PRINT Magazine",
+      "url": "https://www.printmag.com/feed/"
+    },
+    {
+      "name": "Graphic Design USA",
+      "url": "https://gdusa.com/feed/"
+    },
+    {
+      "name": "Brand New (UnderConsideration)",
+      "url": "https://www.underconsideration.com/brandnew/atom.xml"
+    },
+    {
+      "name": "Logo Design Love",
+      "url": "https://www.logodesignlove.com/feed"
+    }
+  ],
+  "x": {
+    "handle": ""
+  },
+  "guards": {
+    "forbidEmDash": true,
+    "bannedWords": [
+      "crucial",
+      "delve",
+      "foster",
+      "pivotal",
+      "showcase",
+      "testament",
+      "underscore",
+      "vibrant",
+      "utilize"
+    ],
+    "maxNewMemoryLines": 15,
+    "maxRemovedMemoryLines": 0,
+    "maxMemoryLines": 120,
+    "maxMemoryBytes": 24576,
+    "maxSoulBytes": 24576
+  },
+  "proactiveBriefing": {
+    "enabled": true,
+    "channel": "orca-home",
+    "scheduleHint": "daily 10:00",
+    "silentWhenEmpty": true,
+    "signalFilter": {
+      "focus": "Only major Chermayeff & Geismar & Haviv identity launches, substantive Sagi Haviv interviews, or landmark trademark craft critiques.",
+      "include": [
+        "New CGH brand identity launches or case studies naming Sagi Haviv or Chermayeff & Geismar & Haviv",
+        "Substantive Sagi Haviv interviews, talks, essays, or monograph releases on trademark design principles"
+      ],
+      "exclude": [
+        "Unrelated design news from PRINT, GDUSA, or Brand New that does not involve Sagi Haviv or CGH",
+        "Namesake accounts (@sagihaviv on X or github.com/sagihaviv), generic listicles, and trend-chasing rebrand gossip"
+      ]
+    }
+  }
+}

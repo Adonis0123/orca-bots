@@ -77,6 +77,17 @@
       "hasUpstreamSkills": false,
       "hasTools": true,
       "upstreamSkillsCount": 0
+    },
+    {
+      "slug": "sagihaviv",
+      "displayName": "Sagi Haviv (CGH)",
+      "category": "design",
+      "summary": "Partner at Chermayeff & Geismar & Haviv (CGH) and SVA faculty member. Covers Identification vs. Communication, three objective trademark criteria, wordmark-first gating, silhouette and slap-on testing, and the zero-secret logo-proof-critique skill.",
+      "summaryZh": "Chermayeff & Geismar & Haviv（CGH）合伙人与纽约视觉艺术学院（SVA）视觉识别讲师，涵盖识别而非传达、三大客观商标准则、纯字体标优先决策、黑白剪影与直接套用测试，以及零密钥 logo-proof-critique 技能。",
+      "path": "bots/sagihaviv",
+      "hasUpstreamSkills": false,
+      "hasTools": true,
+      "upstreamSkillsCount": 0
     }
   ]
 }

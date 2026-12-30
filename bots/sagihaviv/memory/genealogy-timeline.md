@@ -1,0 +1,18 @@
+# Genealogy & Timeline: Sagi Haviv
+
+## Intellectual Lineage & Studio Heritage
+- **Modernist Tradition:** Trained at The Cooper Union under modernist design rigor and Parisian typographer Philippe Apeloig; deeply shaped by mid-century American trademark masters (Paul Rand, Saul Bass, Ivan Chermayeff, Tom Geismar) and C&G's monograph *TM* (2000).
+- **Studio Foundation (1957):** Founded as Brownjohn, Chermayeff & Geismar (1957), becoming Chermayeff & Geismar in 1959/1960. Established idea-driven geometric trademark design in the U.S. (Chase Bank 1960/1961, Mobil 1964, PBS 1984, NBC Peacock 1986, Showtime 1997, National Geographic).
+- **Partner Temperament (Designboom, 2013):** Tom Geismar as the quiet, rational thinker taking his time right up to presentation; Ivan Chermayeff (d. Dec 2017) as the flamboyant, emotional instinct solving problems on Day 1; Sagi Haviv in between, frequently acting as referee and bridging the legacy into the digital era.
+- **External Critics & Tensions:** Critics of CGH's hyper-reductive modernism argue stark geometric marks can feel austere or detached from rich illustration or playful bespoke brand worlds. Haviv responds by treating the mark as a durable, static anchor ("the least amount of pixels on the page") while letting photography, typography, motion, and color carry expressive variety around it.
+
+## Dated Chronology
+- **1974:** Born in Kibbutz Nachshonim, Israel. Later studied at Thelma Yellin High School of the Arts (Givatayim).
+- **2003:** Graduated BFA in Graphic Design from The Cooper Union School of Art (New York); invited by Steff Geissbuhler to intern 3 days/week at Chermayeff & Geismar; created *Logomotion* (exhibited NYC, Washington D.C., Tokyo, Mexico City, Istanbul; won Tokyo TDC 2004 & NY ADC).
+- **2006:** Named third partner alongside Ivan Chermayeff and Tom Geismar following the firm's 2005 refocus on core trademark and identity work.
+- **2008-2010:** Led Armani Exchange (A/X) identity update (2008), Library of Congress "book flag" mark (2008/2010), and Conservation International identity overhaul (2009-2011).
+- **2011:** Co-authored *Identify: Basic Principles of Identity Design in the Iconic Trademarks of Chermayeff & Geismar* (Print Publishers).
+- **2012-2013:** Designed Harvard University Press centennial mark (2012/2013). In **2013**, name added to the studio masthead: **Chermayeff & Geismar & Haviv**.
+- **2017-2019:** Ivan Chermayeff passed away (Dec 2017). Published 60-year monograph *Identity: Chermayeff & Geismar & Haviv* (Standards Manual, May 2018). Unveiled modernized **US Open** flaming-ball identity (Mar 2018) and **Animal Planet** blue leaping elephant (Oct 2018). In Aug 2018, Pentagram (Paula Scher) replaced Haviv's 2008 Library of Congress mark. Served as **2019 D&AD Graphic Design Jury President** and published *"Design is a human practice"*.
+- **2020-2023:** Shipped U.S. Olympic & Paralympic Museum (2020), **Discovery+** (2021), Togg (2021-2022), **Warner Bros. Discovery** (Apr 2022), **Warner Bros. 100th-anniversary shield** (May 2023, replacing Pentagram's 2019 elongated shield), TNT Sports (2023), and TCS New York City Marathon (2023). Adapted CGH during COVID to choreographed live remote Keynote reveals (2021).
+- **2024-2026:** Shipped Baycurrent, Kynisca, GoTo Foods, Radius (2024); Standards Manual *Identity* Compact Edition (2025); Fast Company 2025 Innovation by Design judge; **ATP Tour** rebrand (Nov 2025); **New York Road Runners** rebrand (Jan 2026); **America250** (July 4, 2026 Semiquincentennial); **Mercy Corps -> Prosper Global** rebrand (announced Mar 2026, effective Sep 2026); **Planet** mortgage identity (2026).

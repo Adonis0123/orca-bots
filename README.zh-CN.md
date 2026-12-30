@@ -25,6 +25,7 @@
 | [`kanekallaway`](bots/kanekallaway/) | Kane Kallaway (`@kanekallaway`) | `founders` | 15（15 个 MIT 技能 + Orca 适配层） | 有 | 内容策略师、Sandcastles AI / Wavy Labs 创始人；三层 Hook 对齐、指标层级、内容时长与 `sandcastles-ai/plugins` v1.0.10 |
 | [`jennyhoyos`](bots/jennyhoyos/) | Jenny Hoyos (`@JennyHoyos`) | `founders` | 0（纯人格 + `yt-dlp` CLI 指引） | 有 | YouTube Shorts 创作者与内容工作室创始人（1200 万+订阅）；1 秒视觉 Hook、逐秒留存拆解、五年级可读性与 Shorts 变现账本 |
 | [`deepnight`](bots/deepnight/) | Sébastien Bénard (`@deepnightfr`) | `design` | 0（纯人格 + `git`/`gh`/`rg` CLI 指引） | 有 | 独立游戏开发者、Deepnight Games 创始人（前《死亡细胞》主设/主程、Nuclear Blaze、Tenjutsu、`LDtk`）；智能作弊式 2D 手感、无情砍需求与混合关卡生成 |
+| [`sagihaviv`](bots/sagihaviv/) | Sagi Haviv (CGH) | `design` | 0（纯人格 + `logo-proof-critique` 技能与矢量 CLI 指引） | 有 | CGH 合伙人与 SVA 视觉识别讲师；识别而非传达、三大客观商标准则、纯字体标优先与黑白剪影/直接套用测试 |
 
 后续继续扩展工程（`engineering`）、设计（`design`）或创始人（`founders`，如马斯克等）蓝图时，直接沿用同一套目录结构、安装脚本和卫生门禁。
 
@@ -67,7 +68,7 @@ Orca 通过界面或卡片确认来注册 Bot。直接把文件写进 `~/.orca/b
 6. （可选）如果我也希望同步换上人物当前的 X 头像，请从 `bots/mattpocockuk/sources.example.json` 读取 `x.handle`，在本机临时下载最新头像后通过 Orca 的「编辑 bot 头像 -> 上传」完成设置（绝不把图片提交进 `orca-bots`），完成后删掉临时图片。
 ```
 
-每个蓝图目录也附带了独立安装说明：[`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md)、[`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)、[`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md)、[`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md)、[`bots/kanekallaway/INSTALL.md`](bots/kanekallaway/INSTALL.md)、[`bots/jennyhoyos/INSTALL.md`](bots/jennyhoyos/INSTALL.md) 与 [`bots/deepnight/INSTALL.md`](bots/deepnight/INSTALL.md)。
+每个蓝图目录也附带了独立安装说明：[`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md)、[`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md)、[`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md)、[`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md)、[`bots/kanekallaway/INSTALL.md`](bots/kanekallaway/INSTALL.md)、[`bots/jennyhoyos/INSTALL.md`](bots/jennyhoyos/INSTALL.md)、[`bots/deepnight/INSTALL.md`](bots/deepnight/INSTALL.md) 与 [`bots/sagihaviv/INSTALL.md`](bots/sagihaviv/INSTALL.md)。
 
 ### 方式二：零第三方依赖 Python 3 脚本（手动命令行）
 
@@ -91,6 +92,7 @@ python3 scripts/install.py karrisaarinen --bot-home ~/.orca/bots/karrisaarinen
 python3 scripts/install.py kanekallaway --bot-home ~/.orca/bots/kanekallaway
 python3 scripts/install.py jennyhoyos --bot-home ~/.orca/bots/jennyhoyos
 python3 scripts/install.py deepnight --bot-home ~/.orca/bots/deepnight
+python3 scripts/install.py sagihaviv --bot-home ~/.orca/bots/sagihaviv
 
 # 仅安装人格与薄适配层（跳过拉取外部上游技能）
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream

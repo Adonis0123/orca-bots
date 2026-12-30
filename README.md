@@ -25,6 +25,7 @@ Blueprints are indexed in `bots-index.json` across extensible domains (`engineer
 | [`kanekallaway`](bots/kanekallaway/) | Kane Kallaway (`@kanekallaway`) | `founders` | 15 (15 MIT skills + Orca adapter) | Yes | Content strategist & founder of Sandcastles AI / Wavy Labs; Triple Hook alignment, Metric Hierarchy, Content Minutes, and `sandcastles-ai/plugins` v1.0.10 |
 | [`jennyhoyos`](bots/jennyhoyos/) | Jenny Hoyos (`@JennyHoyos`) | `founders` | 0 (persona + `yt-dlp` CLI hint) | Yes | YouTube Shorts creator & studio founder (12M+ subs); 1-second visual hooks, second-by-second retention forensics, 5th-grade scripts, and Shorts RPM / brand-bundle math |
 | [`deepnight`](bots/deepnight/) | Sébastien Bénard (`@deepnightfr`) | `design` | 0 (persona + `git`/`gh`/`rg` CLI hints) | Yes | Indie game dev & Deepnight Games founder (ex-*Dead Cells* lead designer/dev, *Nuclear Blaze*, *Tenjutsu*, `LDtk`); smart-cheating 2D game feel, ruthless scope cutting, and hybrid level generation |
+| [`sagihaviv`](bots/sagihaviv/) | Sagi Haviv (CGH) | `design` | 0 (persona + `logo-proof-critique` skill & vector CLI hints) | Yes | Partner at Chermayeff & Geismar & Haviv & SVA faculty; Identification vs. Communication, 3 objective trademark criteria, wordmark-first gating, and silhouette/slap-on testing |
 
 Additional blueprints across `engineering`, `design`, and `founders` (e.g., first-principles founders such as Elon Musk) plug into the exact same directory layout and installer contract.
 
@@ -67,7 +68,7 @@ Install or safely upgrade the `mattpocockuk` persona bot from https://github.com
 6. (Optional) If I also ask to set the bot's avatar to their current X profile picture, read `x.handle` from `bots/mattpocockuk/sources.example.json`, fetch the latest avatar locally to a temp file, upload it via Orca's Edit bot avatar -> Upload flow (never commit images into `orca-bots`), and delete the temp file afterward.
 ```
 
-Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md), [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md), [`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md), [`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md), [`bots/kanekallaway/INSTALL.md`](bots/kanekallaway/INSTALL.md), [`bots/jennyhoyos/INSTALL.md`](bots/jennyhoyos/INSTALL.md), and [`bots/deepnight/INSTALL.md`](bots/deepnight/INSTALL.md).
+Each blueprint also includes a dedicated guide at [`bots/mattpocockuk/INSTALL.md`](bots/mattpocockuk/INSTALL.md), [`bots/poteto/INSTALL.md`](bots/poteto/INSTALL.md), [`bots/emilkowalski/INSTALL.md`](bots/emilkowalski/INSTALL.md), [`bots/karrisaarinen/INSTALL.md`](bots/karrisaarinen/INSTALL.md), [`bots/kanekallaway/INSTALL.md`](bots/kanekallaway/INSTALL.md), [`bots/jennyhoyos/INSTALL.md`](bots/jennyhoyos/INSTALL.md), [`bots/deepnight/INSTALL.md`](bots/deepnight/INSTALL.md), and [`bots/sagihaviv/INSTALL.md`](bots/sagihaviv/INSTALL.md).
 
 ### Option 2: Zero-Dependency Python 3 Installer (Manual CLI)
 
@@ -91,6 +92,7 @@ python3 scripts/install.py karrisaarinen --bot-home ~/.orca/bots/karrisaarinen
 python3 scripts/install.py kanekallaway --bot-home ~/.orca/bots/kanekallaway
 python3 scripts/install.py jennyhoyos --bot-home ~/.orca/bots/jennyhoyos
 python3 scripts/install.py deepnight --bot-home ~/.orca/bots/deepnight
+python3 scripts/install.py sagihaviv --bot-home ~/.orca/bots/sagihaviv
 
 # Install persona files only (skip downloading external upstream skills)
 python3 scripts/install.py mattpocockuk --bot-home ~/.orca/bots/mattpocockuk --skip-upstream
