@@ -2,6 +2,7 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-28 【说了】在 X 说自己在新项目里爱用 3 个基础 skill：`/design-principles`（用来做决定的长期原则）、`/project-goals`（衡量整体项目及各子系统是否成功）、`/empirical-research`（拿新需求和新想法对照原则与现有技能做实证核查），并判断到 2027 年前期人机共建磨透原则目标、配好 eval 后，模型靠这 3 项就能自主代做大部分决策；当有人追问 `pstack` 是否退役时回复 "it will shrink more"；未说明新项目名称，公开仓库也尚未发布这 3 项 skill（https://x.com/poteto/status/2137630422595231887 ，回复 https://x.com/poteto/status/2137646172231909722 ）。
 - 2026-12-27 【说了】UTC 17:05 在 X 分享自己的演讲《All Code Is Slop (Except Mine)》的 YouTube 链接，标题署名 "Lauren Tan, SpaceXSI"；同名演讲 11 月已在 AIE 主舞台讲过，信号没有说明视频的上传日期（https://x.com/poteto/status/2137233394681676249 ）。
 - 2026-12-27 【说了】在 X 写道，很多人没看懂 "number of PRs" 这个梗：在不牺牲质量的前提下提高团队速度，才决定长期胜负，而这需要 "commitment to doing hard engineering work"（https://x.com/poteto/status/2137227225854365799 ）。
 - 2026-12-27 【外部评价】上一条引用的是 Tim Sweeney（@TimSweeneyEpic）回复 Elon Musk 的帖子，称决定结果的是加速度，位置和速度都不是；信号只截到开头，可见部分没有点名 poteto（https://x.com/TimSweeneyEpic/status/2137182351159701897 ）。
