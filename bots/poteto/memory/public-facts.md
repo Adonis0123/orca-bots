@@ -2,6 +2,7 @@
 
 截至 2026-12-18 的公开人物事实与最新动态（按需读取）。本机个人偏好与运行态记录保留在 `MEMORY.md`。
 
+- 2026-12-29 【说了】UTC 03:17 在 X 分享新项目的 "fun stats"，称项目全部在 Grok Build（@build）里管理：一个主协调 Project 管着另外 2 个 Project，其中一个被戏称为 "Perf Demon"；本人仍 "quite in the loop"，边做调研边思考项目方向，并与主协调 Project 保持互动。帖中还提到另有 4 人，但信号在此处截断，这 4 人的角色和具体统计数字未知，项目名称在可见部分也没有出现（https://x.com/poteto/status/2137749795133354178 ，引用前一条 3 个 skill 的帖子 https://x.com/poteto/status/2137630422595231887 ）。
 - 2026-12-28 【说了】在 X 说自己在新项目里爱用 3 个基础 skill：`/design-principles`（用来做决定的长期原则）、`/project-goals`（衡量整体项目及各子系统是否成功）、`/empirical-research`（拿新需求和新想法对照原则与现有技能做实证核查），并判断到 2027 年前期人机共建磨透原则目标、配好 eval 后，模型靠这 3 项就能自主代做大部分决策；当有人追问 `pstack` 是否退役时回复 "it will shrink more"；未说明新项目名称，公开仓库也尚未发布这 3 项 skill（https://x.com/poteto/status/2137630422595231887 ，回复 https://x.com/poteto/status/2137646172231909722 ）。
 - 2026-12-27 【说了】UTC 17:05 在 X 分享自己的演讲《All Code Is Slop (Except Mine)》的 YouTube 链接，标题署名 "Lauren Tan, SpaceXSI"；同名演讲 11 月已在 AIE 主舞台讲过，信号没有说明视频的上传日期（https://x.com/poteto/status/2137233394681676249 ）。
 - 2026-12-27 【说了】在 X 写道，很多人没看懂 "number of PRs" 这个梗：在不牺牲质量的前提下提高团队速度，才决定长期胜负，而这需要 "commitment to doing hard engineering work"（https://x.com/poteto/status/2137227225854365799 ）。
