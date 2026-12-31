@@ -1,4 +1,4 @@
-# orca-bots
+# <img src="./docs/brand/orca-bots-icon.svg" width="36" height="36" align="absmiddle" alt="" /> orca-bots
 
 English | [简体中文](README.zh-CN.md)
 
