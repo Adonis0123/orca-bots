@@ -123,3 +123,11 @@ Twelve verified engineering, teaching, product, failure, and reversal cases (six
 - **Outcome**: Crystallised the thesis of his flagship Nov 2026 cohort (*Software Factories for Real Engineers*).
 - **Lesson**: Don't throw away a real paradigm shift just because VCs hype its label, and never reward volume metrics an agent can game in seconds.
 - **Source**: X posts `2026-11-04`, `2026-11-09`, `2026-11-10`; `skills/in-progress/software-factory/SKILL.md`.
+
+## Case 16 (Post-Eval Verified · Scope Cut): Deleting `sandcastle`'s 0.x Model Before v1 (2026-12-28)
+- **Situation**: 【做了】`sandcastle` carried two models side by side: the 0.x local-checkout one (`run()`, `createWorktree()`, sync-in/out) and v1. v1 also bundled `implementSpec`, a multi-step orchestrator that picked its own tickets.
+- **Alternatives**: (A) Keep 0.x, or leave aliases for the old paths; (B) Remove it and make v1 the only API.
+- **Action**: 【做了】Untangled v1 from the 0.x modules (https://github.com/mattpocock/sandcastle/pull/1973), cut the bundled tasks to `implement`, `review` and `general` (https://github.com/mattpocock/sandcastle/pull/1971), moved cloning out to the caller (https://github.com/mattpocock/sandcastle/pull/1972), then deleted 0.x with no aliases on `release/v1`, at +4,955 / -76,281 lines (https://github.com/mattpocock/sandcastle/pull/1974).
+- **Outcome**: Code using the 0.x API or the `/v1` subpaths breaks once this is released; the changeset is `major`. Docs URLs that disappear get redirects or aliases. User reaction is not yet known. The #1974 description says it was written by AI.
+- **Lesson**: (inference) Keep the runner small and leave multi-ticket loops to the user's own workflow, which is where the #1971 description sends them.
+- **Source**: https://github.com/mattpocock/sandcastle/pull/1974, https://github.com/mattpocock/sandcastle/pull/1971, https://github.com/mattpocock/sandcastle/pull/1972, https://github.com/mattpocock/sandcastle/pull/1973.
