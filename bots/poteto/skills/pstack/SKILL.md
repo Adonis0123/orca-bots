@@ -10,7 +10,7 @@ Official MIT-licensed toolkit by Lauren Tan (`https://github.com/cursor/plugins/
 ## How to Route
 
 - **Default rigorous engineering mode**: Read `../poteto-mode/SKILL.md` (includes the Orca adapter, all 22 playbooks in `../poteto-mode/playbooks/`, and all 24 atomic principles in `../poteto-mode/principles/`).
-- **Direct slash skills available in this bot**:
+- **Top-level skills available in this bot** (poteto may invoke any of them autonomously or via `/<name>`; `scripts/install.py` strips upstream manual-only flags by default while honoring each skill's own confirmation and read-only rules):
   - Alignment & Framing: `/in-your-own-words`, `/reframe`, `/sharpen`, `/bro`
   - Codebase Understanding: `/how`, `/why`, `/teach`
   - Architecture & Review: `/architect`, `/interrogate`, `/correct`

@@ -69,6 +69,7 @@ Separate **third-party upstream skills** from **original thin adapters** and **d
 1. **Upstream skills (`upstream.json`):**
    - Never vendor entire third-party skill repos into `orca-bots`.
    - Pin every source to a full **40-character lowercase hex commit SHA**, explicit `license`, `fetchMode` (`tarball` or `sparse-checkout`), `subpath`, and declarative `installMapping` (`claude-plugin-skills`, `pstack-layout`, or `generic`, plus optional `patches` like `injectAfterHeading` / `replaceFrontmatter`).
+   - By default, `scripts/install.py` strips upstream manual-only flags (`disable-model-invocation: true` in `SKILL.md` frontmatter and `allow_implicit_invocation: false` in `agents/openai.yaml`) for dedicated persona bots (with `--keep-manual-only` to opt out), while preserving each skill's internal confirmation and read-only rules.
    - Always preserve upstream `LICENSE` on install and attribute it in `THIRD-PARTY-NOTICES.md`.
    - If the persona has no upstream skill repo (common for founders or pure designers), set `upstream.json` to `[]`.
 2. **Thin Orca adapter (`skills/<pack-name>/SKILL.md`):**

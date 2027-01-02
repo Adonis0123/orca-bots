@@ -593,6 +593,314 @@ class TestInstaller(unittest.TestCase):
             self.assertEqual(res_mem["memoryStatus"], "preserved")
             self.assertEqual((edited_mem_home / "MEMORY.md").read_text(encoding="utf-8"), custom_mem)
 
+    def test_strip_manual_only_helpers_and_crlf_preservation(self) -> None:
+        body = (
+            "\n# Demo Skill\n\n"
+            "Example frontmatter snippet in body:\n"
+            "disable-model-invocation: true\n"
+            "---\n"
+            "Keep this byte-for-byte.\n"
+        )
+        skill_lf = (
+            "---\n"
+            "name: demo\n"
+            "disable-model-invocation: true # manual only\n"
+            "description: Demo\n"
+            "---\n"
+            + body
+        )
+        stripped, changed = installer.strip_skill_md_manual_only(skill_lf)
+        self.assertTrue(changed)
+        self.assertEqual(stripped, "---\nname: demo\ndescription: Demo\n---\n" + body)
+
+        # CRLF preservation and quoted/case-insensitive truthy values
+        body_crlf = "\r\n# Demo\r\ndisable-model-invocation: true\r\n"
+        skill_crlf = (
+            "---\r\n"
+            "name: demo\r\n"
+            'disable-model-invocation: "YES"\r\n'
+            "---\r\n"
+            + body_crlf
+        )
+        stripped_crlf, changed_crlf = installer.strip_skill_md_manual_only(skill_crlf)
+        self.assertTrue(changed_crlf)
+        self.assertEqual(stripped_crlf, "---\r\nname: demo\r\n---\r\n" + body_crlf)
+
+        # Falsy value, empty frontmatter, or body-only occurrence must not be touched
+        skill_false = "---\nname: demo\ndisable-model-invocation: false\n---\n# Body\n"
+        self.assertEqual(installer.strip_skill_md_manual_only(skill_false), (skill_false, False))
+
+        empty_fm = "---\n---\n\ndisable-model-invocation: true\n---\n"
+        self.assertEqual(installer.strip_skill_md_manual_only(empty_fm), (empty_fm, False))
+
+        # agents/openai.yaml: remove empty policy: cleanly
+        yaml_empty_policy = (
+            "interface:\n"
+            '  display_name: "Demo"\n'
+            "\n"
+            "policy:\n"
+            "  allow_implicit_invocation: false # slash only\n"
+        )
+        out_empty, changed_empty = installer.strip_openai_yaml_manual_only(yaml_empty_policy)
+        self.assertTrue(changed_empty)
+        self.assertEqual(out_empty, 'interface:\n  display_name: "Demo"\n')
+
+        # agents/openai.yaml: keep policy: when sibling key remains (with CRLF)
+        yaml_sibling = (
+            "interface:\r\n"
+            '  display_name: "Demo"\r\n'
+            "\r\n"
+            "policy:\r\n"
+            "  allow_implicit_invocation: 'OFF'\r\n"
+            "  require_confirmation: true\r\n"
+        )
+        out_sib, changed_sib = installer.strip_openai_yaml_manual_only(yaml_sibling)
+        self.assertTrue(changed_sib)
+        self.assertEqual(
+            out_sib,
+            'interface:\r\n  display_name: "Demo"\r\n\r\npolicy:\r\n  require_confirmation: true\r\n',
+        )
+
+        # Non-UTF-8 and unrelated files untouched by normalize_upstream_skill_bytes
+        bad_bytes = b"\xff\xfe\x00invalid"
+        self.assertEqual(
+            installer.normalize_upstream_skill_bytes("skills/demo/SKILL.md", bad_bytes),
+            (bad_bytes, False),
+        )
+        other_bytes = b"---\ndisable-model-invocation: true\n---\n"
+        self.assertEqual(
+            installer.normalize_upstream_skill_bytes("skills/demo/README.md", other_bytes),
+            (other_bytes, False),
+        )
+
+    def test_install_strips_manual_only_flags_by_default_and_supports_keep_opt_out(self) -> None:
+        ask_body = (
+            "\n# Ask Emil\n\n"
+            "Literal text in body that must stay unchanged:\n"
+            "disable-model-invocation: true\n"
+        )
+        ask_skill_raw = (
+            "---\n"
+            "name: ask-emil\n"
+            "description: Route to the best skill.\n"
+            "disable-model-invocation: true\n"
+            "---\n"
+            + ask_body
+        )
+        ask_openai_raw = (
+            "interface:\n"
+            '  display_name: "Ask Emil"\n'
+            "\n"
+            "policy:\n"
+            "  allow_implicit_invocation: false\n"
+        )
+        proto_body = "\r\n# Prototype\r\ndisable-model-invocation: true\r\n"
+        proto_skill_raw = (
+            "---\r\n"
+            "name: prototype\r\n"
+            'disable-model-invocation: "true" # explicit only\r\n'
+            "---\r\n"
+            + proto_body
+        )
+        proto_openai_raw = (
+            "interface:\n"
+            '  display_name: "Prototype"\n'
+            "\n"
+            "policy:\n"
+            "  allow_implicit_invocation: false\n"
+            "  require_confirmation: true\n"
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            upstream_src = tmp_path / "emil-upstream"
+            files = {
+                "LICENSE": "MIT License\n",
+                "README.md": "# Upstream README\n",
+                "ui-cheatsheet.md": "# UI\n",
+                "performance-cheatsheet.md": "# Perf\n",
+                "skills/ask-emil/SKILL.md": ask_skill_raw,
+                "skills/ask-emil/agents/openai.yaml": ask_openai_raw,
+                "skills/prototype/SKILL.md": proto_skill_raw,
+                "skills/prototype/agents/openai.yaml": proto_openai_raw,
+            }
+            for rel, content in files.items():
+                p = upstream_src / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(content.encode("utf-8"))
+
+            # 1. Default install_bot strips both flags cleanly and preserves body & sibling keys
+            bot_home = tmp_path / "emil-default"
+            res1 = installer.install_bot(
+                "emilkowalski",
+                bot_home,
+                repo_root=REPO_ROOT,
+                skip_upstream=False,
+                upstream_fetcher=lambda _entry, _work: upstream_src,
+            )
+            self.assertEqual(res1["upstream"][0]["status"], "installed")
+            self.assertGreater(res1["upstream"][0]["created"], 0)
+
+            installed_ask_md = (bot_home / "skills" / "ask-emil" / "SKILL.md").read_bytes()
+            expected_ask_md = (
+                "---\nname: ask-emil\ndescription: Route to the best skill.\n---\n" + ask_body
+            ).encode("utf-8")
+            self.assertEqual(installed_ask_md, expected_ask_md)
+
+            installed_ask_yaml = (bot_home / "skills" / "ask-emil" / "agents" / "openai.yaml").read_text(
+                encoding="utf-8"
+            )
+            self.assertNotIn("allow_implicit_invocation", installed_ask_yaml)
+            self.assertNotIn("policy:", installed_ask_yaml)
+            self.assertIn('display_name: "Ask Emil"', installed_ask_yaml)
+
+            installed_proto_md = (bot_home / "skills" / "prototype" / "SKILL.md").read_bytes()
+            expected_proto_md = ("---\r\nname: prototype\r\n---\r\n" + proto_body).encode("utf-8")
+            self.assertEqual(installed_proto_md, expected_proto_md)
+
+            installed_proto_yaml = (bot_home / "skills" / "prototype" / "agents" / "openai.yaml").read_text(
+                encoding="utf-8"
+            )
+            self.assertNotIn("allow_implicit_invocation", installed_proto_yaml)
+            self.assertIn("policy:\n  require_confirmation: true\n", installed_proto_yaml)
+
+            # 2. Second install_bot run must be 100% idempotent (created=0, updated=0)
+            res2 = installer.install_bot(
+                "emilkowalski",
+                bot_home,
+                repo_root=REPO_ROOT,
+                skip_upstream=False,
+                upstream_fetcher=lambda _entry, _work: upstream_src,
+            )
+            self.assertEqual(res2["upstream"][0]["created"], 0)
+            self.assertEqual(res2["upstream"][0]["updated"], 0)
+
+            # 3. keep_manual_only=True preserves both flags byte-for-byte unchanged
+            bot_home_keep = tmp_path / "emil-keep"
+            res_keep = installer.install_bot(
+                "emilkowalski",
+                bot_home_keep,
+                repo_root=REPO_ROOT,
+                skip_upstream=False,
+                keep_manual_only=True,
+                upstream_fetcher=lambda _entry, _work: upstream_src,
+            )
+            self.assertEqual(res_keep["upstream"][0]["status"], "installed")
+            self.assertEqual(
+                (bot_home_keep / "skills" / "ask-emil" / "SKILL.md").read_bytes(),
+                ask_skill_raw.encode("utf-8"),
+            )
+            self.assertEqual(
+                (bot_home_keep / "skills" / "ask-emil" / "agents" / "openai.yaml").read_bytes(),
+                ask_openai_raw.encode("utf-8"),
+            )
+            self.assertEqual(
+                (bot_home_keep / "skills" / "prototype" / "SKILL.md").read_bytes(),
+                proto_skill_raw.encode("utf-8"),
+            )
+            self.assertEqual(
+                (bot_home_keep / "skills" / "prototype" / "agents" / "openai.yaml").read_bytes(),
+                proto_openai_raw.encode("utf-8"),
+            )
+
+            # 4. Also verify claude-plugin-skills and pstack-layout strip flags and keep patches clean
+            matt_src = tmp_path / "matt-upstream"
+            matt_files = {
+                ".claude-plugin/plugin.json": json.dumps(
+                    {"version": "1.3.2", "skills": ["./skills/engineering/tdd"]}
+                ),
+                "skills/engineering/tdd/SKILL.md": (
+                    "---\nname: tdd\ndisable-model-invocation: true\n---\n# TDD\n"
+                ),
+                "skills/engineering/tdd/agents/openai.yaml": (
+                    "policy:\n  allow_implicit_invocation: false\n"
+                ),
+                "LICENSE": "MIT\n",
+                "README.md": "# Matt\n",
+                "GLOSSARY.md": "# G\n",
+                "SCOPE.md": "# S\n",
+                ".out-of-scope/caps.md": "# Caps\n",
+            }
+            for rel, content in matt_files.items():
+                p = matt_src / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(content, encoding="utf-8")
+            matt_home = tmp_path / "matt-home"
+            installer.install_bot(
+                "mattpocockuk",
+                matt_home,
+                repo_root=REPO_ROOT,
+                skip_upstream=False,
+                upstream_fetcher=lambda _entry, _work: matt_src,
+            )
+            self.assertEqual(
+                (matt_home / "skills" / "tdd" / "SKILL.md").read_text(encoding="utf-8"),
+                "---\nname: tdd\n---\n# TDD\n",
+            )
+            self.assertEqual(
+                (matt_home / "skills" / "tdd" / "agents" / "openai.yaml").read_text(encoding="utf-8"),
+                "",
+            )
+
+            pstack_src = tmp_path / "pstack-upstream"
+            pstack_files = {
+                "LICENSE": "MIT\n",
+                "agents/comment-sicko.md": "# Sicko\n",
+                "skills/poteto-mode/SKILL.md": (
+                    "---\nname: poteto-mode\ndisable-model-invocation: true\n---\n# Poteto mode\n\nBody.\n"
+                ),
+                "skills/interrogate/SKILL.md": (
+                    "---\nname: interrogate\ndisable-model-invocation: yes\n---\n# Interrogate\n\nBody.\n"
+                ),
+                "skills/no-comments/SKILL.md": (
+                    "---\nname: no-comments\ndisable-model-invocation: on\n---\n# No comments\n\nBody.\n"
+                ),
+                "skills/unslop/SKILL.md": (
+                    "---\nname: unslop\ndisable-model-invocation: true\ndescription: orig\n---\n# Unslop\n"
+                ),
+                "skills/unslop/agents/openai.yaml": (
+                    "policy:\n  allow_implicit_invocation: false\n  custom_flag: 1\n"
+                ),
+            }
+            for rel, content in pstack_files.items():
+                p = pstack_src / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(content, encoding="utf-8")
+            poteto_home = tmp_path / "poteto-home"
+            res_p = installer.install_bot(
+                "poteto",
+                poteto_home,
+                repo_root=REPO_ROOT,
+                skip_upstream=False,
+                upstream_fetcher=lambda _entry, _work: pstack_src,
+            )
+            self.assertEqual(res_p["upstream"][0]["patches"], 4)
+            poteto_mode_md = (poteto_home / "skills" / "poteto-mode" / "SKILL.md").read_text(encoding="utf-8")
+            self.assertNotIn("disable-model-invocation", poteto_mode_md)
+            self.assertIn("## Orca Runtime Adapter", poteto_mode_md)
+            pstack_unslop_md = (poteto_home / "skills" / "pstack-unslop" / "SKILL.md").read_text(encoding="utf-8")
+            self.assertNotIn("disable-model-invocation", pstack_unslop_md)
+            self.assertIn("name: pstack-unslop", pstack_unslop_md)
+            self.assertEqual(
+                (poteto_home / "skills" / "pstack-unslop" / "agents" / "openai.yaml").read_text(encoding="utf-8"),
+                "policy:\n  custom_flag: 1\n",
+            )
+
+            # 5. CLI flag --keep-manual-only threads through main() to install_bot()
+            with mock.patch.object(installer, "install_bot", return_value={}) as m_install:
+                rc = installer.main(
+                    [
+                        "emilkowalski",
+                        "--bot-home",
+                        str(tmp_path / "cli-home"),
+                        "--keep-manual-only",
+                        "--repo-root",
+                        str(REPO_ROOT),
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            self.assertTrue(m_install.call_args.kwargs["keep_manual_only"])
+
 
 if __name__ == "__main__":
     unittest.main()

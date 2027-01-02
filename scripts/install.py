@@ -49,6 +49,22 @@ ORCA_STARTER_MEMORY_RE = re.compile(
     r"\A# Memory\r?\n\r?\n"
     r"One line per fact, newest first\. Longer notes go in memory/<topic>\.md\.\r?\n?\Z"
 )
+SKILL_MD_FRONTMATTER_RE = re.compile(r"\A(---\r?\n)((?:.*?\r?\n)??)(---(?:\r?\n|\Z))", re.DOTALL)
+SKILL_MD_MANUAL_ONLY_LINE_RE = re.compile(
+    r"^disable-model-invocation[ \t]*:[ \t]*"
+    r"(?:true|yes|on|'(?:true|yes|on)'|\"(?:true|yes|on)\")"
+    r"(?:[ \t]+#[^\r\n]*|[ \t]*)\r?\n?\Z",
+    re.IGNORECASE,
+)
+OPENAI_POLICY_HEADER_RE = re.compile(
+    r"^([ \t]*)policy[ \t]*:(?:[ \t]+#[^\r\n]*|[ \t]*)\r?\n?\Z"
+)
+OPENAI_ALLOW_IMPLICIT_FALSE_RE = re.compile(
+    r"^([ \t]+)allow_implicit_invocation[ \t]*:[ \t]*"
+    r"(?:false|no|off|'(?:false|no|off)'|\"(?:false|no|off)\")"
+    r"(?:[ \t]+#[^\r\n]*|[ \t]*)\r?\n?\Z",
+    re.IGNORECASE,
+)
 PROTECTED_RUNTIME_FILES_LOWER = {
     "memory.md",
     "bot.json",
@@ -81,6 +97,132 @@ def is_orca_starter_memory(data: bytes) -> bool:
     except UnicodeDecodeError:
         return False
     return bool(ORCA_STARTER_MEMORY_RE.fullmatch(text))
+
+
+def strip_skill_md_manual_only(text: str) -> tuple[str, bool]:
+    """Remove disable-model-invocation truthy lines from leading YAML frontmatter only."""
+    match = SKILL_MD_FRONTMATTER_RE.match(text)
+    if not match:
+        return text, False
+    open_delim, fm_body, close_delim = match.group(1), match.group(2), match.group(3)
+    if not fm_body:
+        return text, False
+
+    kept_lines: list[str] = []
+    changed = False
+    for line in fm_body.splitlines(keepends=True):
+        if SKILL_MD_MANUAL_ONLY_LINE_RE.match(line):
+            changed = True
+            continue
+        kept_lines.append(line)
+
+    if not changed:
+        return text, False
+    return open_delim + "".join(kept_lines) + close_delim + text[match.end() :], True
+
+
+def strip_openai_yaml_manual_only(text: str) -> tuple[str, bool]:
+    """Remove allow_implicit_invocation falsy lines under policy: in agents/openai.yaml."""
+    lines = text.splitlines(keepends=True)
+    if not lines:
+        return text, False
+
+    out: list[str] = []
+    changed = False
+    i = 0
+    n = len(lines)
+    while i < n:
+        header_match = OPENAI_POLICY_HEADER_RE.match(lines[i])
+        if not header_match:
+            out.append(lines[i])
+            i += 1
+            continue
+
+        policy_indent = len(header_match.group(1))
+        j = i + 1
+        while j < n:
+            line = lines[j]
+            if line.strip() == "":
+                j += 1
+                continue
+            indent = len(line) - len(line.lstrip(" \t"))
+            if indent > policy_indent:
+                j += 1
+            else:
+                break
+
+        block_end = j
+        while block_end > i + 1 and lines[block_end - 1].strip() == "":
+            block_end -= 1
+
+        body_lines = lines[i + 1 : block_end]
+        entry_indents = [
+            len(ln) - len(ln.lstrip(" \t"))
+            for ln in body_lines
+            if ln.strip() and not ln.lstrip(" \t").startswith("#")
+        ]
+        child_indent = min(entry_indents) if entry_indents else None
+
+        kept_body: list[str] = []
+        removed_in_block = False
+        for ln in body_lines:
+            child_match = OPENAI_ALLOW_IMPLICIT_FALSE_RE.match(ln)
+            if (
+                child_match
+                and child_indent is not None
+                and len(child_match.group(1)) == child_indent
+            ):
+                removed_in_block = True
+                continue
+            kept_body.append(ln)
+
+        if not removed_in_block:
+            out.extend(lines[i:block_end])
+            i = block_end
+            continue
+
+        changed = True
+        has_remaining_entry = any(
+            ln.strip() and not ln.lstrip(" \t").startswith("#") for ln in kept_body
+        )
+        if has_remaining_entry:
+            out.append(lines[i])
+            out.extend(kept_body)
+            i = block_end
+        else:
+            if out and out[-1].strip() == "" and (block_end == n or lines[block_end].strip() == ""):
+                out.pop()
+            elif not out and block_end < n and lines[block_end].strip() == "":
+                block_end += 1
+            i = block_end
+
+    if not changed:
+        return text, False
+    return "".join(out), True
+
+
+def normalize_upstream_skill_bytes(rel_posix: str, data: bytes) -> tuple[bytes, bool]:
+    """Strip manual-only invocation flags from upstream SKILL.md and agents/openai.yaml."""
+    parts = Path(rel_posix.replace("\\", "/")).parts
+    if not parts:
+        return data, False
+
+    if parts[-1] == "SKILL.md":
+        stripper = strip_skill_md_manual_only
+    elif len(parts) >= 2 and parts[-2] == "agents" and parts[-1] == "openai.yaml":
+        stripper = strip_openai_yaml_manual_only
+    else:
+        return data, False
+
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data, False
+
+    updated_text, changed = stripper(text)
+    if not changed:
+        return data, False
+    return updated_text.encode("utf-8"), True
 
 
 def load_json(path: Path) -> Any:
@@ -203,6 +345,7 @@ def copy_file_if_changed(
     *,
     dry_run: bool,
     root_real: Path | None = None,
+    content_transform: Callable[[str, bytes], tuple[bytes, bool]] | None = None,
 ) -> str:
     """Copy src -> dst, verifying zero symlink components under root_real and syncing 0o755/0o644."""
     if src.is_symlink():
@@ -213,6 +356,9 @@ def copy_file_if_changed(
         raise RuntimeError(f"Refusing to write through symlink destination: {dst}")
 
     data = src.read_bytes()
+    if content_transform is not None:
+        rel_posix = dst.relative_to(root_real).as_posix() if root_real is not None else dst.as_posix()
+        data, _ = content_transform(rel_posix, data)
     desired_exec = bool(src.stat().st_mode & 0o111)
     desired_mode = 0o755 if desired_exec else 0o644
 
@@ -249,6 +395,7 @@ def copy_tree_clean(
     root_real: Path | None = None,
     bot_home_for_tracking: Path | None = None,
     tracked_files: set[str] | None = None,
+    content_transform: Callable[[str, bytes], tuple[bytes, bool]] | None = None,
 ) -> tuple[int, int]:
     """Copy directory tree from src into dst, rejecting source/destination symlinks and bytecode.
 
@@ -296,6 +443,7 @@ def copy_tree_clean(
                 target,
                 dry_run=dry_run,
                 root_real=effective_root,
+                content_transform=content_transform,
             )
             if status == "created":
                 created += 1
@@ -549,6 +697,7 @@ def _copy_extra_mappings(
     *,
     dry_run: bool,
     installed_targets: set[str],
+    content_transform: Callable[[str, bytes], tuple[bytes, bool]] | None = None,
 ) -> tuple[int, int]:
     created = 0
     updated = 0
@@ -565,7 +714,13 @@ def _copy_extra_mappings(
         dst, norm_rel = resolve_safe_skills_dst(
             bot_home, item.get("dst"), label=f"extraFiles[{idx}].dst", require_subpath=True
         )
-        status = copy_file_if_changed(src, dst, dry_run=dry_run, root_real=bot_home)
+        status = copy_file_if_changed(
+            src,
+            dst,
+            dry_run=dry_run,
+            root_real=bot_home,
+            content_transform=content_transform,
+        )
         installed_targets.add(norm_rel)
         if status == "created":
             created += 1
@@ -591,6 +746,7 @@ def _copy_extra_mappings(
             dry_run=dry_run,
             bot_home_for_tracking=bot_home,
             tracked_files=installed_targets,
+            content_transform=content_transform,
         )
         created += c
         updated += u
@@ -603,6 +759,7 @@ def apply_install_mapping(
     bot_home: Path,
     *,
     dry_run: bool,
+    keep_manual_only: bool = False,
 ) -> dict[str, int]:
     """Map fetched upstream source tree strictly into bot_home/skills/ per entry['installMapping']."""
     mapping = entry.get("installMapping")
@@ -617,6 +774,7 @@ def apply_install_mapping(
     created = 0
     updated = 0
     installed_targets: set[str] = set()
+    content_transform = None if keep_manual_only else normalize_upstream_skill_bytes
 
     if mode == "claude-plugin-skills":
         manifest_rel = mapping.get("pluginManifest", ".claude-plugin/plugin.json")
@@ -650,6 +808,7 @@ def apply_install_mapping(
                 dry_run=dry_run,
                 bot_home_for_tracking=bot_home,
                 tracked_files=installed_targets,
+                content_transform=content_transform,
             )
             created += c
             updated += u
@@ -666,7 +825,13 @@ def apply_install_mapping(
             if beta_src.is_dir():
                 readme = beta_src / "README.md"
                 if readme.is_file() and not readme.is_symlink():
-                    st = copy_file_if_changed(readme, beta_target / "README.md", dry_run=dry_run, root_real=bot_home)
+                    st = copy_file_if_changed(
+                        readme,
+                        beta_target / "README.md",
+                        dry_run=dry_run,
+                        root_real=bot_home,
+                        content_transform=content_transform,
+                    )
                     installed_targets.add((beta_target / "README.md").resolve().relative_to(bot_home).as_posix())
                     created += int(st == "created")
                     updated += int(st == "updated")
@@ -682,6 +847,7 @@ def apply_install_mapping(
                             dry_run=dry_run,
                             bot_home_for_tracking=bot_home,
                             tracked_files=installed_targets,
+                            content_transform=content_transform,
                         )
                         created += c
                         updated += u
@@ -706,12 +872,18 @@ def apply_install_mapping(
                             dry_run=dry_run,
                             bot_home_for_tracking=bot_home,
                             tracked_files=installed_targets,
+                            content_transform=content_transform,
                         )
                         created += c
                         updated += u
 
         c, u = _copy_extra_mappings(
-            src_root, bot_home, mapping, dry_run=dry_run, installed_targets=installed_targets
+            src_root,
+            bot_home,
+            mapping,
+            dry_run=dry_run,
+            installed_targets=installed_targets,
+            content_transform=content_transform,
         )
         created += c
         updated += u
@@ -757,6 +929,7 @@ def apply_install_mapping(
                 dry_run=dry_run,
                 bot_home_for_tracking=bot_home,
                 tracked_files=installed_targets,
+                content_transform=content_transform,
             )
             created += c
             updated += u
@@ -771,6 +944,7 @@ def apply_install_mapping(
                     dry_run=dry_run,
                     bot_home_for_tracking=bot_home,
                     tracked_files=installed_targets,
+                    content_transform=content_transform,
                 )
                 created += c
                 updated += u
@@ -788,6 +962,7 @@ def apply_install_mapping(
                     dry_run=dry_run,
                     bot_home_for_tracking=bot_home,
                     tracked_files=installed_targets,
+                    content_transform=content_transform,
                 )
             else:
                 c, u = copy_tree_clean(
@@ -796,12 +971,18 @@ def apply_install_mapping(
                     dry_run=dry_run,
                     bot_home_for_tracking=bot_home,
                     tracked_files=installed_targets,
+                    content_transform=content_transform,
                 )
             created += c
             updated += u
 
         c, u = _copy_extra_mappings(
-            src_root, bot_home, mapping, dry_run=dry_run, installed_targets=installed_targets
+            src_root,
+            bot_home,
+            mapping,
+            dry_run=dry_run,
+            installed_targets=installed_targets,
+            content_transform=content_transform,
         )
         created += c
         updated += u
@@ -829,6 +1010,7 @@ def apply_install_mapping(
                         dry_run=dry_run,
                         bot_home_for_tracking=bot_home,
                         tracked_files=installed_targets,
+                        content_transform=content_transform,
                     )
                     created += c
                     updated += u
@@ -848,6 +1030,7 @@ def apply_install_mapping(
                 dry_run=dry_run,
                 bot_home_for_tracking=bot_home,
                 tracked_files=installed_targets,
+                content_transform=content_transform,
             )
             created += c
             updated += u
@@ -861,13 +1044,24 @@ def apply_install_mapping(
             dst, norm_rel = resolve_safe_skills_dst(
                 bot_home, item.get("dst"), label=f"copyFiles[{idx}].dst", require_subpath=True
             )
-            st = copy_file_if_changed(src, dst, dry_run=dry_run, root_real=bot_home)
+            st = copy_file_if_changed(
+                src,
+                dst,
+                dry_run=dry_run,
+                root_real=bot_home,
+                content_transform=content_transform,
+            )
             installed_targets.add(norm_rel)
             created += int(st == "created")
             updated += int(st == "updated")
 
         c, u = _copy_extra_mappings(
-            src_root, bot_home, mapping, dry_run=dry_run, installed_targets=installed_targets
+            src_root,
+            bot_home,
+            mapping,
+            dry_run=dry_run,
+            installed_targets=installed_targets,
+            content_transform=content_transform,
         )
         created += c
         updated += u
@@ -944,6 +1138,7 @@ def install_bot(
     dry_run: bool = False,
     skip_upstream: bool = False,
     force_switch_slug: bool = False,
+    keep_manual_only: bool = False,
     upstream_fetcher: Callable[[dict[str, Any], Path], Path] | None = None,
 ) -> dict[str, Any]:
     if not isinstance(slug, str) or not SLUG_RE.fullmatch(slug):
@@ -1121,7 +1316,13 @@ def install_bot(
 
         with tempfile.TemporaryDirectory(prefix=f"orca-bots-{slug}-") as tmp:
             fetched_root = fetcher(entry, Path(tmp))
-            counts = apply_install_mapping(entry, fetched_root, bot_home_real, dry_run=False)
+            counts = apply_install_mapping(
+                entry,
+                fetched_root,
+                bot_home_real,
+                dry_run=False,
+                keep_manual_only=keep_manual_only,
+            )
             upstream_results.append(
                 {
                     "repo": repo,
@@ -1225,6 +1426,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Allow installing a different bot slug into an existing --bot-home",
     )
+    parser.add_argument(
+        "--keep-manual-only",
+        action="store_true",
+        help="Preserve upstream manual-only skill invocation flags instead of stripping them by default",
+    )
     parser.add_argument("--repo-root", default=str(default_repo_root()), help="Path to orca-bots repository root")
     args = parser.parse_args(argv)
 
@@ -1247,6 +1453,7 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
             skip_upstream=args.skip_upstream,
             force_switch_slug=args.force_switch_slug,
+            keep_manual_only=args.keep_manual_only,
         )
         return 0
     except Exception as exc:
