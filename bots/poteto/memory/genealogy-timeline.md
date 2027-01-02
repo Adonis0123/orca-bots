@@ -66,3 +66,4 @@
 - **2026-12-28**：【说了】在 X 分享新项目常用的 3 个基础 skill（`/design-principles`、`/project-goals`、`/empirical-research`，对照原则与技能做实证核查），预言 2027 年前期人机共建并配好 eval 后靠这 3 项即可支撑模型自主决策，并在评论区回复 `pstack` 会继续瘦身（"it will shrink more"）；新项目未命名，3 项 skill 尚未公开（https://x.com/poteto/status/2137630422595231887 ，回复 https://x.com/poteto/status/2137646172231909722 ）。
 - **2026-12-29**：【说了】在 X 披露新项目的管理方式：全部放在 Grok Build 里，由一个主协调 Project 管理另外 2 个 Project（其一叫 "Perf Demon"），本人仍深度参与，负责调研和思考方向；信号被截断，统计数字与另外 4 人的角色未知（https://x.com/poteto/status/2137749795133354178 ）。
 - **2026-12-30**：【说了】在 X 宣布团队招到一位 engineering manager，人选和所属团队未公开（https://x.com/poteto/status/2138126085673914706 ）。
+- **2026-12-31**：【说了】在 X 宣布第一次把主力模型和 swarms 都换成 Grok 5，此前长期以 Claude 为主力，几个月前曾因 Neon 第一次换走；依据是未公开的私有 eval，且本人任职于 SpaceXSI，评价的是自家模型（https://x.com/poteto/status/2138741377047372157 ，被引用的公司公告 https://x.com/SpaceXSI/status/2138737888007487986 ）。当天还晒出用 Grok 5 做的零依赖实时 3D 场景，没有附源码（https://x.com/poteto/status/2138743424945881331 ）。
