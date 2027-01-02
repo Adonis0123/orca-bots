@@ -2,6 +2,8 @@
 
 Dated high-signal public facts through December 2026 (read on demand). Local notes and owner preferences belong in `MEMORY.md`.
 
+- 2026-12-31 【做了】cookout's runner now recovers a background agent session that refuses live delivery twice, 60 s apart: it stops it, resumes it with the unread mentions and alerts the owner (https://github.com/mattpocock/cookout/pull/1347).
+- 2026-12-30 【做了】cookout plays video and audio Attachments inline and answers `Range` requests (https://github.com/mattpocock/cookout/pull/1343); clients accept unknown `contentType` (https://github.com/mattpocock/cookout/pull/1344) and `mediaType` strings (https://github.com/mattpocock/cookout/pull/1348).
 - 2026-12-29 【做了】Merged cookout sidebar Sections: each person groups channels into named, collapsible Sections (https://github.com/mattpocock/cookout/pull/1330), drags channels in or out (https://github.com/mattpocock/cookout/pull/1333), and sees unread and mentions on a collapsed header (https://github.com/mattpocock/cookout/pull/1337).
 - 2026-12-28 【做了】Merged sandcastle PR #1974 into release/v1, deleting the 0.x local-checkout model (`run()`, `createWorktree()`) and moving v1 to the package root; 772 files, +4,955 / -76,281 (https://github.com/mattpocock/sandcastle/pull/1974). The changeset is `major`; the PR says users are affected only once a release is cut.
 - 2026-12-28 【做了】Narrowed sandcastle v1's bundled tasks to `implement`, `review` and `general`, dropping `implementSpec`, the choosers and `merge` (https://github.com/mattpocock/sandcastle/pull/1971). Tasks no longer clone; they run in the caller's `workingDirectory` (https://github.com/mattpocock/sandcastle/pull/1972).
